@@ -1,0 +1,3282 @@
+diff --git a/Facet.xcodeproj/project.pbxproj b/Facet.xcodeproj/project.pbxproj
+index 932e2c9..435a163 100644
+--- a/Facet.xcodeproj/project.pbxproj
++++ b/Facet.xcodeproj/project.pbxproj
+@@ -11,6 +11,7 @@
+ 		0645E321F39729A7387A989F /* CallToneTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D6B54F427BF859E4B484AD7 /* CallToneTool.swift */; };
+ 		0C449FC8106128791212CBC1 /* WalletCardTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 901F6A907D613DE16D9E2276 /* WalletCardTool.swift */; };
+ 		0D224F802EA00510E5B62A29 /* CardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA7B13505F2F47952CFA13D2 /* CardStore.swift */; };
++		A1B2C3D4E5F60718293A4B5C /* CardBackupEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F708192A3B4C5 /* CardBackupEngine.swift */; };
+ 		150A0666401C24DA131ED700 /* IconThemeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3563C1EE5E564BFBB502268E /* IconThemeStore.swift */; };
+ 		162D4DD89C11AAA36D479027 /* TemporaryExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CE4760FCE12B3150EE74BE /* TemporaryExport.swift */; };
+ 		18D14991A74833E2DBD49B8C /* Hotd0g.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E22F74BC6AD00DF4280A611 /* Hotd0g.swift */; };
+@@ -117,6 +118,7 @@
+ 		A30A753F0E7AD6D984F0188B /* FacetWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FacetWidgets.swift; sourceTree = "<group>"; };
+ 		A901B6C8D5B4A624211500AA /* StoredFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoredFile.swift; sourceTree = "<group>"; };
+ 		AA7B13505F2F47952CFA13D2 /* CardStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStore.swift; sourceTree = "<group>"; };
++		1A2B3C4D5E6F708192A3B4C5 /* CardBackupEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardBackupEngine.swift; sourceTree = "<group>"; };
+ 		B52EBF6A79A38293EB9112D5 /* StatusBar.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StatusBar.h; sourceTree = "<group>"; };
+ 		B796EC12462A1529BB2971AB /* NeoSpringView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeoSpringView.swift; sourceTree = "<group>"; };
+ 		BBC6DEDF41D7034576A47D41 /* BadgeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeStore.swift; sourceTree = "<group>"; };
+@@ -143,6 +145,7 @@
+ 				BBC6DEDF41D7034576A47D41 /* BadgeStore.swift */,
+ 				5478B82F918AB1F337BF7729 /* BinaryPlist.swift */,
+ 				AA7B13505F2F47952CFA13D2 /* CardStore.swift */,
++				1A2B3C4D5E6F708192A3B4C5 /* CardBackupEngine.swift */,
+ 				9D031D140874981A3633F3C6 /* HomeOrganizerStore.swift */,
+ 				1E22F74BC6AD00DF4280A611 /* Hotd0g.swift */,
+ 				3563C1EE5E564BFBB502268E /* IconThemeStore.swift */,
+@@ -290,12 +293,10 @@
+ 			buildPhases = (
+ 				330825BE49FC0BC64368D5FF /* Sources */,
+ 				28197F700256A5102D759BE7 /* Resources */,
+-				B4BED1A72BE435141F02AE59 /* Embed Foundation Extensions */,
+ 			);
+ 			buildRules = (
+ 			);
+ 			dependencies = (
+-				2E326A1213713E78A7C42920 /* PBXTargetDependency */,
+ 			);
+ 			name = Facet;
+ 			packageProductDependencies = (
+@@ -350,9 +351,6 @@
+ 			isa = PBXResourcesBuildPhase;
+ 			buildActionMask = 2147483647;
+ 			files = (
+-				3A633A6B014CB26E4E391C1B /* AirBeepStartSilence.caf in Resources */,
+-				7AAB66F9AC4BE9FB4946F95E /* AirBeepStartSilence.m4a in Resources */,
+-				82C96500CFF2709351008D58 /* AirBeepStopSilence.caf in Resources */,
+ 				33EE1D91A4B2B9490B9C60F1 /* Assets.xcassets in Resources */,
+ 				05510D16D5ACD7195BA569BA /* Localizable.strings in Resources */,
+ 			);
+@@ -376,35 +374,18 @@
+ 				6CCB927DB4051290E9C7C9BF /* AboutView.swift in Sources */,
+ 				5191FC87F8FB7C197AC4FC3E /* AppModel.swift in Sources */,
+ 				AFE01190261A73C02723E6C4 /* BackupsView.swift in Sources */,
+-				33546FB8B2B8CF3537C2B38B /* BadgeIntents.swift in Sources */,
+-				4AACBCC6357DC8B51B22545D /* BadgeStore.swift in Sources */,
+-				4B5832F79CE27890287262F8 /* BadgeTool.swift in Sources */,
+-				47BE87256166767820586E5F /* BinaryPlist.swift in Sources */,
+ 				45540203A2D3DC2800186958 /* Brand.swift in Sources */,
+-				0645E321F39729A7387A989F /* CallToneTool.swift in Sources */,
++				A1B2C3D4E5F60718293A4B5C /* CardBackupEngine.swift in Sources */,
+ 				F4B253B0E1F392BE017EE6C8 /* CardFaceApp.swift in Sources */,
+ 				0D224F802EA00510E5B62A29 /* CardStore.swift in Sources */,
+ 				FBCE17F9C8789A9E5C362F75 /* FacetLog.swift in Sources */,
+-				1F8C3A18251305F2B4047F62 /* HomeOrganizerStore.swift in Sources */,
+-				32609F7819E78F688518EC9A /* HomeOrganizerTool.swift in Sources */,
+ 				18D14991A74833E2DBD49B8C /* Hotd0g.swift in Sources */,
+ 				BAC798C3B1DCEBF18E65975D /* Hotd0gShim.m in Sources */,
+-				150A0666401C24DA131ED700 /* IconThemeStore.swift in Sources */,
+-				617FA485030F4D94CC33649E /* IconThemeTool.swift in Sources */,
+ 				3916EE7BC71CA1BF364E1E81 /* LiquidGlass.swift in Sources */,
+-				43345A762779060650005602 /* NeoSpringView.swift in Sources */,
+-				B7881E8E635E897D1D715D1A /* PlistStore.swift in Sources */,
+ 				5BDABB6123F82D589814D421 /* RootView.swift in Sources */,
+ 				53B27E2918EC7DCE947FB7F7 /* Skins.swift in Sources */,
+-				594FFE25C3978B00760E2888 /* SpringBoard.swift in Sources */,
+-				FC00280B7C1164BB3FBD555B /* SpringBoardTool.swift in Sources */,
+-				296489728F3CF7592698760E /* StatusBar.m in Sources */,
+-				AFD4A92BC85BF1E4F412A0E9 /* StatusBarArchive.swift in Sources */,
+-				2E85C5362314676F4E50A8EA /* StatusBarStore.swift in Sources */,
+-				B8EEBCC5B59155CAA2F743F6 /* StatusBarTool.swift in Sources */,
+ 				1AD14646B3806056D6BE25FD /* StoredFile.swift in Sources */,
+ 				162D4DD89C11AAA36D479027 /* TemporaryExport.swift in Sources */,
+-				5152D9D83D20B3EE89491009 /* ToneStore.swift in Sources */,
+ 				8293378A07EAA43AB1863767 /* ToolsView.swift in Sources */,
+ 				38862545F6FE4E991CF95FE9 /* WalletCard.swift in Sources */,
+ 				0C449FC8106128791212CBC1 /* WalletCardTool.swift in Sources */,
+diff --git a/Facet.xcodeproj/xcshareddata/xcschemes/Facet.xcscheme b/Facet.xcodeproj/xcshareddata/xcschemes/Facet.xcscheme
+index bff14fc..b72d5a9 100644
+--- a/Facet.xcodeproj/xcshareddata/xcschemes/Facet.xcscheme
++++ b/Facet.xcodeproj/xcshareddata/xcschemes/Facet.xcscheme
+@@ -22,20 +22,6 @@
+                ReferencedContainer = "container:Facet.xcodeproj">
+             </BuildableReference>
+          </BuildActionEntry>
+-         <BuildActionEntry
+-            buildForTesting = "YES"
+-            buildForRunning = "YES"
+-            buildForProfiling = "YES"
+-            buildForArchiving = "YES"
+-            buildForAnalyzing = "YES">
+-            <BuildableReference
+-               BuildableIdentifier = "primary"
+-               BlueprintIdentifier = "62BD7B05E4AB06C4471C0EC7"
+-               BuildableName = "FacetWidgets.appex"
+-               BlueprintName = "FacetWidgets"
+-               ReferencedContainer = "container:Facet.xcodeproj">
+-            </BuildableReference>
+-         </BuildActionEntry>
+       </BuildActionEntries>
+    </BuildAction>
+    <TestAction
+diff --git a/Info.plist b/Info.plist
+index 4cb374e..446d9ff 100644
+--- a/Info.plist
++++ b/Info.plist
+@@ -59,15 +59,10 @@
+ 		<string>UIInterfaceOrientationLandscapeRight</string>
+ 	</array>
+ 	<key>UIFileSharingEnabled</key>
+-	<true/>
++	<false/>
+ 	<key>LSSupportsOpeningDocumentsInPlace</key>
+ 	<false/>
+ 	<key>NSPhotoLibraryUsageDescription</key>
+ 	<string>Choose an image to use as your Wallet card artwork.</string>
+-	<key>NSAppTransportSecurity</key>
+-	<dict>
+-		<key>NSAllowsArbitraryLoads</key>
+-		<true/>
+-	</dict>
+ </dict>
+ </plist>
+diff --git a/Sources/Access/CardFace-Bridging-Header.h b/Sources/Access/CardFace-Bridging-Header.h
+index 62781d5..a9a47fd 100644
+--- a/Sources/Access/CardFace-Bridging-Header.h
++++ b/Sources/Access/CardFace-Bridging-Header.h
+@@ -1,2 +1 @@
+-#import "StatusBar.h"
+ #import "Hotd0gShim.h"
+diff --git a/Sources/Access/Hotd0gShim.h b/Sources/Access/Hotd0gShim.h
+index 9710627..4801928 100644
+--- a/Sources/Access/Hotd0gShim.h
++++ b/Sources/Access/Hotd0gShim.h
+@@ -42,6 +42,15 @@ typedef void (*HDLogCallback)(void * _Nullable context, const char * _Nullable m
+ HD_SWIFT_NONISOLATED
+ void hd_set_logger(HDLogCallback _Nullable log);
+ 
++/// Returns YES only for canonical paths at or beneath
++/// `/private/var/mobile/Library/Passes` (rejecting relative paths and `..`).
++HD_SWIFT_NONISOLATED
++BOOL hd_is_allowed_wallet_path(NSString *path);
++
++/// Redacts `.pkpass`, `.cache`, `.pkcache`, and backup identifiers from paths for logging.
++HD_SWIFT_NONISOLATED
++NSString *hd_sanitize_path(NSString *path);
++
+ /// Connects to `com.apple.siri.VoiceShortcuts.xpc`. Safe to call repeatedly;
+ /// reuses the live connection when one is still valid.
+ ///
+@@ -49,77 +58,41 @@ void hd_set_logger(HDLogCallback _Nullable log);
+ HD_SWIFT_NONISOLATED
+ NSDictionary<NSString *, id> *hd_connect(void);
+ 
+-/// Grants the process sandbox access to `path` and everything beneath it.
+-/// Paths under `/private/var/mobile/Library` use the LocalStorage
+-/// `fid=<inode>` route; other paths use a plain bookmark.
++/// Grants the process sandbox access to a path within `/private/var/mobile/Library/Passes`.
++/// Paths outside the Wallet Passes scope are rejected.
+ ///
+ /// Returns @{ @"ok": @YES/@NO, @"stage": NSString, @"detail": NSString,
+ ///            @"path": NSString (on success) }.
+ HD_SWIFT_NONISOLATED
+ NSDictionary<NSString *, id> *hd_grant_path(NSString *path);
+ 
+-/// Grants sandbox access to `path` through the PhotosFileProvider traversal
+-/// route (needed for `/private/var/mobile/Container*` and `/private/var/mobile/Media`,
+-/// where plain bookmark creation is rejected by the sandbox).
+-///
+-/// Returns @{ @"ok": @YES/@NO, @"stage": NSString, @"detail": NSString,
+-///            @"path": NSString (resolved path) }.
+-HD_SWIFT_NONISOLATED
+-NSDictionary<NSString *, id> *hd_photos_grant(NSString *path);
+-
+-/// Reads a whole file. Grants access to the parent directory first.
++/// Reads a whole file within `/private/var/mobile/Library/Passes`.
++/// Grants access to the parent directory first.
+ ///
+ /// Returns @{ @"ok": @YES/@NO, @"stage": NSString, @"detail": NSString,
+ ///            @"data": NSData (on success), @"errnoValue": NSNumber }.
+ HD_SWIFT_NONISOLATED
+ NSDictionary<NSString *, id> *hd_read_file(NSString *path);
+ 
+-/// Writes a whole file in place. Grants access to the parent directory first.
+-/// The caller is responsible for reading the file back to verify the write.
++/// Writes a whole file in place within `/private/var/mobile/Library/Passes`.
++/// Grants access to the parent directory first.
+ ///
+ /// Returns @{ @"ok": @YES/@NO, @"stage": NSString, @"detail": NSString,
+ ///            @"errnoValue": NSNumber }.
+ HD_SWIFT_NONISOLATED
+ NSDictionary<NSString *, id> *hd_write_file(NSString *path, NSData *data);
+ 
+-/// Reads the file flags of `path` (grants access to the parent directory first).
+-///
+-/// Returns @{ @"ok": @YES/@NO, @"stage": NSString, @"detail": NSString,
+-///            @"flags": NSNumber, @"locked": NSNumber (on success) }.
+-HD_SWIFT_NONISOLATED
+-NSDictionary<NSString *, id> *hd_file_flags(NSString *path);
+-
+-/// Sets or clears only the user-immutable flag (UF_IMMUTABLE) of `path` and
+-/// reads the flags back to confirm. A locked file rejects writes, deletion, and
+-/// renaming until it is unlocked again.
+-///
+-/// Returns @{ @"ok": @YES/@NO, @"stage": NSString, @"detail": NSString,
+-///            @"locked": NSNumber, @"errnoValue": NSNumber (on failure) }.
+-HD_SWIFT_NONISOLATED
+-NSDictionary<NSString *, id> *hd_set_file_locked(NSString *path, BOOL locked);
+-
+ /// Reports the running signature: whether `com.apple.developer.siri` is present,
+-/// the team identifier, the application identifier, and whether the embedded
+-/// profile mentions the entitlement. Diagnostic only; never throws.
++/// whether the bundle identifier matches the signing application identifier, and
++/// whether the embedded profile mentions the entitlement. Diagnostic only.
+ ///
+ /// Returns @{ @"siriEntitlement": NSString (present/absent/unknown),
+-///            @"teamIdentifier": NSString, @"applicationIdentifier": NSString,
++///            @"bundleMismatch": NSNumber,
+ ///            @"profilePresent": NSNumber, @"profileHasSiri": NSNumber,
+ ///            @"summary": NSString }.
+ HD_SWIFT_NONISOLATED
+ NSDictionary<NSString *, id> *hd_signing_info(void);
+ 
+-/// Consumes an externally issued sandbox-extension token string (e.g. from
+-/// YangJiiii/blobswap). Returns the kernel handle (>= 0) on success, or -1.
+-HD_SWIFT_NONISOLATED
+-int64_t hd_consume_token(NSString *token);
+-
+-/// Issues a transferable read-write sandbox-extension token for `path`.
+-/// The process must already hold access to `path` (e.g. after a grant).
+-/// Returns nil when the sandbox refuses to issue the extension.
+-HD_SWIFT_NONISOLATED
+-NSString * _Nullable hd_issue_token(NSString *path);
+-
+ NS_ASSUME_NONNULL_END
+ 
+ #endif /* Hotd0gShim_h */
+diff --git a/Sources/Access/Hotd0gShim.m b/Sources/Access/Hotd0gShim.m
+index 41ac98d..ee2f977 100644
+--- a/Sources/Access/Hotd0gShim.m
++++ b/Sources/Access/Hotd0gShim.m
+@@ -46,7 +46,6 @@
+ #endif
+ 
+ extern int64_t sandbox_extension_consume(const char *token);
+-extern char *sandbox_extension_issue_file(const char *extension_class, const char *path, uint32_t flags);
+ 
+ @class FPSandboxingURLWrapper;
+ 
+@@ -87,6 +86,50 @@ static void L(NSString *format, ...) {
+     return [path hasPrefix:@"/var/"] ? [@"/private" stringByAppendingString:path] : path;
+ }
+ 
++static NSString *SanitizedPath(NSString *path) {
++    if (!path.length) return @"";
++    NSArray<NSString *> *parts = path.pathComponents;
++    NSMutableArray<NSString *> *out = [NSMutableArray arrayWithCapacity:parts.count];
++    BOOL redactNextBackupID = NO;
++    for (NSString *part in parts) {
++        if (redactNextBackupID) {
++            [out addObject:@"<redacted-backup>"];
++            redactNextBackupID = NO;
++            continue;
++        }
++        if ([part hasSuffix:@".pkpass"]) {
++            [out addObject:@"<redacted>.pkpass"];
++        } else if ([part hasSuffix:@".cache"]) {
++            [out addObject:@"<redacted>.cache"];
++        } else if ([part hasSuffix:@".pkcache"]) {
++            [out addObject:@"<redacted>.pkcache"];
++        } else {
++            [out addObject:part];
++            if ([part isEqualToString:@"Backups"]) {
++                redactNextBackupID = YES;
++            }
++        }
++    }
++    return [NSString pathWithComponents:out];
++}
++
++NSString *hd_sanitize_path(NSString *path) {
++    return SanitizedPath(path);
++}
++
++BOOL hd_is_allowed_wallet_path(NSString *path) {
++    if (!path.length || ![path hasPrefix:@"/"]) return NO;
++    for (NSString *component in path.pathComponents) {
++        if ([component isEqualToString:@".."]) return NO;
++    }
++    NSString *canonical = NormalizedPrivatePath([path stringByStandardizingPath]);
++    while (canonical.length > 1 && [canonical hasSuffix:@"/"]) {
++        canonical = [canonical substringToIndex:canonical.length - 1];
++    }
++    return [canonical isEqualToString:@"/private/var/mobile/Library/Passes"]
++        || [canonical hasPrefix:@"/private/var/mobile/Library/Passes/"];
++}
++
+ #pragma mark - code signature
+ 
+ /// Reads the entitlements of the running process and the embedded provisioning
+@@ -103,7 +146,6 @@ static void L(NSString *format, ...) {
+             "SecTaskCopyValueForEntitlement") : NULL;
+ 
+     NSString *siri = @"unknown";
+-    NSString *team = @"";
+     NSString *appID = @"";
+     if (createFromSelf && copyValue) {
+         CFTypeRef task = createFromSelf(kCFAllocatorDefault);
+@@ -119,13 +161,6 @@ static void L(NSString *format, ...) {
+                 CFRelease(siriValue);
+             }
+ 
+-            CFTypeRef teamValue = copyValue(task, CFSTR("com.apple.developer.team-identifier"), NULL);
+-            if (teamValue) {
+-                if ([(__bridge id)teamValue isKindOfClass:[NSString class]])
+-                    team = [NSString stringWithString:(__bridge NSString *)teamValue];
+-                CFRelease(teamValue);
+-            }
+-
+             CFTypeRef appValue = copyValue(task, CFSTR("application-identifier"), NULL);
+             if (appValue) {
+                 if ([(__bridge id)appValue isKindOfClass:[NSString class]])
+@@ -157,13 +192,11 @@ static void L(NSString *format, ...) {
+         ![appID hasSuffix:[@"." stringByAppendingString:bundleID]];
+ 
+     info[@"siriEntitlement"] = siri;
+-    info[@"teamIdentifier"] = team;
+-    info[@"applicationIdentifier"] = appID;
+     info[@"bundleMismatch"] = @(bundleMismatch);
+     info[@"profilePresent"] = @(profile.length > 0);
+     info[@"profileHasSiri"] = @(profileHasSiri);
+-    info[@"summary"] = [NSString stringWithFormat:@"siri=%@ team=%@ appid=%@ bundleMatch=%@ profile=%@ siriInProfile=%@",
+-        siri, team.length ? team : @"-", appID.length ? appID : @"-",
++    info[@"summary"] = [NSString stringWithFormat:@"siri=%@ bundleMatch=%@ profile=%@ siriInProfile=%@",
++        siri,
+         bundleMismatch ? @"NO" : @"yes",
+         profile.length ? @"yes" : @"no", profileHasSiri ? @"yes" : @"no"];
+     return info;
+@@ -775,7 +808,7 @@ static BOOL FPCarrier(NSData **outBookmark, NSString **outBlob, NSString **outDo
+     }
+     NSString *resolved = NormalizedPrivatePath(url);
+     L(@"grant(%@ %@): %@ (handle %lld, token %@)",
+-      provider, item, resolved.length ? resolved : @"?", handle, TokenClass(scope));
++      provider, item, resolved.length ? SanitizedPath(resolved) : @"?", handle, TokenClass(scope));
+     return @{ @"ok": @YES, @"stage": @"done",
+               @"path": resolved.length ? resolved : @"",
+               @"handle": @(handle),
+@@ -905,90 +938,6 @@ static unsigned long long ResolveInodeByWalk(NSString *path) {
+     return GrantFid(inode);
+ }
+ 
+-/// PhotosFileProvider path traversal. The daemon resolves the forged fpid out
+-/// of its own tree and returns a scope token for the target path, which is what
+-/// lets the process reach Containers/Media/Library without a sandbox exception.
+-NSDictionary *hd_photos_grant(NSString *path) {
+-    NSString *mediaRoot = @"/private/var/mobile/Media";
+-    NSString *libraryRoot = @"/private/var/mobile/Library";
+-    NSString *containersRoot = @"/private/var/mobile/Containers";
+-    NSString *canonical = NormalizedPrivatePath([path stringByStandardizingPath]);
+-    if (!canonical.length) {
+-        return @{ @"ok": @NO, @"stage": @"path", @"detail": @"empty path" };
+-    }
+-    NSDictionary *connection = hd_connect();
+-    if (![connection[@"ok"] boolValue]) return connection;
+-    if (ConnectionLost()) {
+-        return @{ @"ok": @NO, @"stage": @"interrupted",
+-                  @"detail": @"the XPC connection was interrupted" };
+-    }
+-
+-    NSString *relative = nil;
+-    if ([canonical isEqualToString:mediaRoot] ||
+-        [canonical hasPrefix:[mediaRoot stringByAppendingString:@"/"]]) {
+-        relative = @"../../../../../Media";
+-        if (canonical.length > mediaRoot.length)
+-            relative = [relative stringByAppendingString:[canonical substringFromIndex:mediaRoot.length]];
+-    } else if ([canonical isEqualToString:libraryRoot] ||
+-               [canonical hasPrefix:[libraryRoot stringByAppendingString:@"/"]]) {
+-        relative = @"../../../../../Library";
+-        if (canonical.length > libraryRoot.length)
+-            relative = [relative stringByAppendingString:[canonical substringFromIndex:libraryRoot.length]];
+-    } else if ([canonical hasPrefix:[containersRoot stringByAppendingString:@"/"]]) {
+-        relative = [@"../../../../" stringByAppendingString:
+-                    [canonical substringFromIndex:containersRoot.length + 1]];
+-    } else {
+-        return @{ @"ok": @NO, @"stage": @"path",
+-                  @"detail": @"path must be under Media, Library or Containers" };
+-    }
+-
+-    NSData *carrier = nil;
+-    NSString *blob = nil;
+-    NSString *domain = nil;
+-    if (!FPCarrier(&carrier, &blob, &domain)) {
+-        return @{ @"ok": @NO, @"stage": @"carrier",
+-                  @"detail": @"could not build the carrier bookmark" };
+-    }
+-    NSString *fpid = FPIDMake(blob, @"com.apple.mobileslideshow.PhotosFileProvider", @"", relative);
+-    NSString *forgeError = nil;
+-    NSData *forged = RebuildWithKey(carrier, 0x2070,
+-                                    [fpid dataUsingEncoding:NSUTF8StringEncoding],
+-                                    0x0101, NO, &forgeError);
+-    if (!forged) {
+-        return @{ @"ok": @NO, @"stage": @"forge",
+-                  @"detail": forgeError ?: @"could not forge the bookmark" };
+-    }
+-
+-    NSString *url = nil;
+-    NSString *error = nil;
+-    NSData *scope = nil;
+-    if (!ResolveOnceTimeout(forged, &url, &scope, &error, 8)) {
+-        if (ConnectionLost()) {
+-            return @{ @"ok": @NO, @"stage": @"interrupted",
+-                      @"detail": @"the XPC connection was interrupted" };
+-        }
+-        return @{ @"ok": @NO, @"stage": @"resolve",
+-                  @"detail": error.length ? error : @"no scope token in the reply" };
+-    }
+-    int64_t handle = ConsumeScope(scope);
+-    if (handle < 0) {
+-        return @{ @"ok": @NO, @"stage": @"consume",
+-                  @"detail": @"the sandbox extension could not be consumed" };
+-    }
+-    const char *target = canonical.fileSystemRepresentation;
+-    if (!target || access(target, R_OK) != 0) {
+-        return @{ @"ok": @NO, @"stage": @"verify",
+-                  @"detail": [NSString stringWithFormat:@"granted scope does not cover %@", canonical] };
+-    }
+-    NSString *resolved = NormalizedPrivatePath([url stringByStandardizingPath]);
+-    L(@"grant(photos %@): %@ (handle %lld, token %@)", relative,
+-      resolved.length ? resolved : canonical, handle, TokenClass(scope));
+-    return @{ @"ok": @YES, @"stage": @"done",
+-              @"path": resolved.length ? resolved : canonical,
+-              @"handle": @(handle),
+-              @"tokenClass": TokenClass(scope) };
+-}
+-
+ static NSDictionary *hd_bookmark_grant(NSString *path) {
+     struct stat status;
+     if (lstat(path.fileSystemRepresentation, &status) != 0) {
+@@ -1019,8 +968,8 @@ static unsigned long long ResolveInodeByWalk(NSString *path) {
+                   @"detail": @"the sandbox extension could not be consumed" };
+     }
+     NSString *resolved = NormalizedPrivatePath(url);
+-    L(@"grant(bookmark): %@ -> %@ (handle %lld)", path,
+-      resolved.length ? resolved : @"?", handle);
++    L(@"grant(bookmark): %@ -> %@ (handle %lld)", SanitizedPath(path),
++      resolved.length ? SanitizedPath(resolved) : @"?", handle);
+     return @{ @"ok": @YES, @"stage": @"done",
+               @"path": resolved.length ? resolved : path,
+               @"handle": @(handle) };
+@@ -1030,6 +979,10 @@ static unsigned long long ResolveInodeByWalk(NSString *path) {
+     if (!path.length) {
+         return @{ @"ok": @NO, @"stage": @"path", @"detail": @"empty path" };
+     }
++    if (!hd_is_allowed_wallet_path(path)) {
++        return @{ @"ok": @NO, @"stage": @"scope",
++                  @"detail": @"path outside Wallet Passes scope" };
++    }
+     // Reuses a live connection and reconnects after an interruption.
+     NSDictionary *connection = hd_connect();
+     if (![connection[@"ok"] boolValue]) return connection;
+@@ -1039,28 +992,19 @@ static unsigned long long ResolveInodeByWalk(NSString *path) {
+     }
+ 
+     NSString *canonical = NormalizedPrivatePath([path stringByStandardizingPath]);
+-    L(@"grant: %@", canonical);
+-    if ([canonical isEqualToString:@"/private/var/mobile/Library"] ||
+-        [canonical hasPrefix:@"/private/var/mobile/Library/"]) {
+-        NSDictionary *grant = hd_fid_grant(canonical);
+-        // FileProvider refuses hidden items such as .facet-backups (EPERM);
+-        // the Library token covers every descendant, so fall back to it.
+-        if (![grant[@"ok"] boolValue] && !ConnectionLost() &&
+-            ![canonical isEqualToString:@"/private/var/mobile/Library"]) {
+-            L(@"grant %@ failed (%@), falling back to Library", canonical, grant[@"detail"]);
+-            grant = hd_fid_grant(@"/private/var/mobile/Library");
+-        }
+-        return grant;
+-    }
+-    if ([canonical isEqualToString:@"/private/var/mobile/Media"] ||
+-        [canonical hasPrefix:@"/private/var/mobile/Media/"] ||
+-        [canonical hasPrefix:@"/private/var/mobile/Containers/"]) {
+-        NSDictionary *grant = hd_photos_grant(canonical);
+-        if ([grant[@"ok"] boolValue]) return grant;
+-        L(@"grant %@ via Photos failed (%@), falling back to bookmark",
+-          canonical, grant[@"detail"] ?: @"?");
++    L(@"grant: %@", SanitizedPath(canonical));
++    NSDictionary *grant = hd_fid_grant(canonical);
++    // FileProvider refuses hidden items such as .facet-backups (EPERM);
++    // first try the Cards directory itself, then fall back to Library if needed.
++    if (![grant[@"ok"] boolValue] && !ConnectionLost() &&
++        [canonical hasPrefix:@"/private/var/mobile/Library/Passes/Cards/"]) {
++        grant = hd_fid_grant(@"/private/var/mobile/Library/Passes/Cards");
++    }
++    if (![grant[@"ok"] boolValue] && !ConnectionLost()) {
++        L(@"grant %@ failed (%@), falling back to Library", SanitizedPath(canonical), grant[@"detail"]);
++        grant = hd_fid_grant(@"/private/var/mobile/Library");
+     }
+-    return hd_bookmark_grant(canonical);
++    return grant;
+ }
+ 
+ #pragma mark - grant cache
+@@ -1110,6 +1054,9 @@ static void MarkGranted(NSString *directory, BOOL granted) {
+ #pragma mark - file access
+ 
+ NSDictionary *hd_read_file(NSString *path) {
++    if (!hd_is_allowed_wallet_path(path)) {
++        return @{ @"ok": @NO, @"stage": @"scope", @"detail": @"path outside Wallet Passes scope" };
++    }
+     NSString *canonical = NormalizedPrivatePath([path stringByStandardizingPath]);
+     if (!canonical.length) {
+         return @{ @"ok": @NO, @"stage": @"path", @"detail": @"empty path" };
+@@ -1147,11 +1094,14 @@ static void MarkGranted(NSString *directory, BOOL granted) {
+         [data appendBytes:buffer length:(NSUInteger)count];
+     }
+     close(fd);
+-    L(@"read %@: %lu bytes", canonical, (unsigned long)data.length);
++    L(@"read %@: %lu bytes", SanitizedPath(canonical), (unsigned long)data.length);
+     return @{ @"ok": @YES, @"stage": @"done", @"data": data };
+ }
+ 
+ NSDictionary *hd_write_file(NSString *path, NSData *data) {
++    if (!hd_is_allowed_wallet_path(path)) {
++        return @{ @"ok": @NO, @"stage": @"scope", @"detail": @"path outside Wallet Passes scope" };
++    }
+     NSString *canonical = NormalizedPrivatePath([path stringByStandardizingPath]);
+     if (!canonical.length || !data) {
+         return @{ @"ok": @NO, @"stage": @"path", @"detail": @"invalid argument" };
+@@ -1190,139 +1140,6 @@ static void MarkGranted(NSString *directory, BOOL granted) {
+     }
+     fsync(fd);
+     close(fd);
+-    L(@"write %@: %lu bytes", canonical, (unsigned long)data.length);
++    L(@"write %@: %lu bytes", SanitizedPath(canonical), (unsigned long)data.length);
+     return @{ @"ok": @YES, @"stage": @"done" };
+ }
+-
+-#pragma mark - file lock
+-
+-NSDictionary *hd_file_flags(NSString *path) {
+-    NSString *canonical = NormalizedPrivatePath([path stringByStandardizingPath]);
+-    if (!canonical.length) {
+-        return @{ @"ok": @NO, @"stage": @"path", @"detail": @"empty path" };
+-    }
+-    NSString *directory = [canonical stringByDeletingLastPathComponent];
+-    NSDictionary *grant = EnsureGranted(directory);
+-    if (![grant[@"ok"] boolValue]) return GrantFailure(grant);
+-
+-    const char *filePath = canonical.fileSystemRepresentation;
+-    struct stat info;
+-    int rc = filePath ? lstat(filePath, &info) : -1;
+-    if (rc != 0 && (errno == EACCES || errno == EPERM)) {
+-        MarkGranted(directory, NO);
+-        grant = EnsureGranted(directory);
+-        if ([grant[@"ok"] boolValue]) {
+-            rc = filePath ? lstat(filePath, &info) : -1;
+-        }
+-    }
+-    if (rc != 0) {
+-        int code = filePath ? errno : EINVAL;
+-        return @{ @"ok": @NO, @"stage": @"lstat", @"errnoValue": @(code),
+-                  @"detail": ErrnoDetail(code) };
+-    }
+-
+-    BOOL locked = (info.st_flags & UF_IMMUTABLE) != 0;
+-    return @{ @"ok": @YES, @"stage": @"done", @"flags": @(info.st_flags),
+-              @"locked": @(locked) };
+-}
+-
+-NSDictionary *hd_set_file_locked(NSString *path, BOOL locked) {
+-    NSString *canonical = NormalizedPrivatePath([path stringByStandardizingPath]);
+-    if (!canonical.length) {
+-        return @{ @"ok": @NO, @"stage": @"path", @"detail": @"empty path" };
+-    }
+-    NSString *directory = [canonical stringByDeletingLastPathComponent];
+-    NSDictionary *grant = EnsureGranted(directory);
+-    if (![grant[@"ok"] boolValue]) return GrantFailure(grant);
+-
+-    const char *filePath = canonical.fileSystemRepresentation;
+-    struct stat info;
+-    int rc = filePath ? lstat(filePath, &info) : -1;
+-    if (rc != 0 && (errno == EACCES || errno == EPERM)) {
+-        MarkGranted(directory, NO);
+-        grant = EnsureGranted(directory);
+-        if ([grant[@"ok"] boolValue]) {
+-            rc = filePath ? lstat(filePath, &info) : -1;
+-        }
+-    }
+-    if (rc != 0) {
+-        int code = filePath ? errno : EINVAL;
+-        return @{ @"ok": @NO, @"stage": @"lstat", @"errnoValue": @(code),
+-                  @"detail": ErrnoDetail(code) };
+-    }
+-
+-    // Only the user-immutable flag is touched; every other flag keeps its value.
+-    u_long wanted = locked ? (info.st_flags | UF_IMMUTABLE)
+-                           : (info.st_flags & ~(u_long)UF_IMMUTABLE);
+-    if (wanted == info.st_flags) {
+-        return @{ @"ok": @YES, @"stage": @"done", @"locked": @(locked),
+-                  @"detail": locked ? @"already locked" : @"already unlocked" };
+-    }
+-
+-    rc = filePath ? chflags(filePath, wanted) : -1;
+-    if (rc != 0 && (errno == EACCES || errno == EPERM)) {
+-        // A stale access grant also shows up as EPERM, so renew it once.
+-        MarkGranted(directory, NO);
+-        grant = EnsureGranted(directory);
+-        if ([grant[@"ok"] boolValue]) {
+-            rc = filePath ? chflags(filePath, wanted) : -1;
+-        }
+-    }
+-    if (rc != 0) {
+-        int code = filePath ? errno : EINVAL;
+-        L(@"chflags %@ failed: %@", canonical, ErrnoDetail(code));
+-        return @{ @"ok": @NO, @"stage": @"chflags", @"errnoValue": @(code),
+-                  @"detail": ErrnoDetail(code) };
+-    }
+-
+-    struct stat check;
+-    if (!filePath || lstat(filePath, &check) != 0) {
+-        int code = filePath ? errno : EINVAL;
+-        return @{ @"ok": @NO, @"stage": @"lstat", @"errnoValue": @(code),
+-                  @"detail": ErrnoDetail(code) };
+-    }
+-    BOOL nowLocked = (check.st_flags & UF_IMMUTABLE) != 0;
+-    L(@"chflags %@: locked=%d (flags 0x%lx -> 0x%lx)", canonical, nowLocked,
+-      (unsigned long)info.st_flags, (unsigned long)check.st_flags);
+-    if (nowLocked != locked) {
+-        return @{ @"ok": @NO, @"stage": @"verify", @"locked": @(nowLocked),
+-                  @"detail": locked ? @"the immutable flag was not kept"
+-                                    : @"the immutable flag could not be cleared" };
+-    }
+-    return @{ @"ok": @YES, @"stage": @"done", @"locked": @(nowLocked) };
+-}
+-
+-int64_t hd_consume_token(NSString *token) {
+-    if (!token.length) return -1;
+-    const char *utf8 = token.UTF8String;
+-    if (!utf8 || utf8[0] == '\0') return -1;
+-    int64_t handle = sandbox_extension_consume(utf8);
+-    if (handle >= 0) {
+-        L(@"consume_token: ok (handle %lld)", handle);
+-    } else {
+-        L(@"consume_token: failed (errno=%d)", errno);
+-    }
+-    return handle;
+-}
+-
+-NSString *hd_issue_token(NSString *path) {
+-    if (!path.length) return nil;
+-    NSString *canonical = NormalizedPrivatePath([path stringByStandardizingPath]);
+-    if (!canonical.length) return nil;
+-    const char *filePath = canonical.fileSystemRepresentation;
+-    char *issued = filePath
+-        ? sandbox_extension_issue_file("com.apple.app-sandbox.read-write", filePath, 0)
+-        : NULL;
+-    if (!issued) {
+-        L(@"issue_token(%@): failed (errno=%d)", canonical, errno);
+-        return nil;
+-    }
+-    NSString *token = [NSString stringWithUTF8String:issued];
+-    free(issued);
+-    if (!token.length) {
+-        L(@"issue_token(%@): empty token", canonical);
+-        return nil;
+-    }
+-    L(@"issue_token(%@): ok (%lu chars)", canonical, (unsigned long)token.length);
+-    return token;
+-}
+diff --git a/Sources/App/AboutView.swift b/Sources/App/AboutView.swift
+index 0150855..ce31460 100644
+--- a/Sources/App/AboutView.swift
++++ b/Sources/App/AboutView.swift
+@@ -13,7 +13,7 @@ struct AboutView: View {
+                     BrandMark(size: 44)
+                     VStack(alignment: .leading, spacing: 3) {
+                         Text(Brand.name).font(.headline)
+-                        Text(L("A toolbox for your iPhone")).font(.caption).foregroundStyle(.secondary)
++                        Text(L("Wallet Card Face (Hardened)")).font(.caption).foregroundStyle(.secondary)
+                     }
+                 }
+                 .padding(.vertical, 6)
+@@ -37,11 +37,6 @@ struct AboutView: View {
+             }
+ 
+             Section {
+-                NavigationLink {
+-                    SandboxTokenView()
+-                } label: {
+-                    Label(L("Sandbox Token (blobswap)"), systemImage: "key.horizontal")
+-                }
+                 NavigationLink {
+                     DiagnosticsView()
+                 } label: {
+@@ -55,7 +50,9 @@ struct AboutView: View {
+             }
+ 
+             Section {
+-                Text(L("For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk."))
++                Text(L("Wallet-only hardened build. No automatic scan on launch, no external network calls, and no transferable sandbox token export."))
++                    .font(.footnote).foregroundStyle(.secondary)
++                Text(L("For learning and research. Rewriting system files is unofficial and may make Wallet behave unexpectedly. Originals are backed up first, but use at your own risk."))
+                     .font(.footnote).foregroundStyle(.secondary)
+             } footer: {
+                 footer
+@@ -67,9 +64,9 @@ struct AboutView: View {
+     private var footer: some View {
+         let year = Calendar.current.component(.year, from: .now)
+         return VStack(spacing: 8) {
+-            Text("Version: \(Brand.version) (\(Brand.build))")
++            Text("Version: \(Brand.version) (\(Brand.build)) · Wallet-Hardened")
+                 .foregroundStyle(.secondary)
+-            Text("Developed by \(Brand.developer)")
++            Text("Upstream by \(Brand.developer)")
+                 .foregroundStyle(.secondary.opacity(0.7))
+             Text("© \(String(year)) \(Brand.developer). All rights reserved.")
+                 .foregroundStyle(.secondary.opacity(0.5))
+@@ -81,7 +78,7 @@ struct AboutView: View {
+     }
+ }
+ 
+-// MARK: - Credits (separate page, like GestaltX)
++// MARK: - Credits
+ 
+ struct CreditsView: View {
+     private struct Credit: Identifiable {
+@@ -93,28 +90,14 @@ struct CreditsView: View {
+     }
+ 
+     private let credits: [Credit] = [
++        .init(name: "Facet", author: "huamidev", license: "GPL-3.0",
++              url: "https://github.com/huami1314/Facet"),
+         .init(name: "hotd0g", author: "Simon Münch (lostfnm)", license: "GPL-3.0",
+               url: "https://github.com/lostfnm/hotd0g"),
+-        .init(name: "blobswap", author: "YangJiiii · rooootdev", license: "GPL-3.0",
+-              url: "https://github.com/YangJiiii/blobswap"),
+-        .init(name: "Device Toolbox (AI Home Organizer)", author: "Baby (ios151)", license: "Open Source",
+-              url: "https://github.com/ios151/Scripting"),
+-        .init(name: "WCLab", author: "huami1314", license: "GPL-3.0",
+-              url: "https://github.com/huami1314/WCLab"),
+-        .init(name: "NeoSpring", author: "rooootdev · neonmodder123 · skadz108", license: "GPL-3.0",
+-              url: "https://github.com/rooootdev/neospring"),
+-        .init(name: "Ketamine", author: "Nouvborne", license: "GPL-3.0",
+-              url: "https://github.com/Nouvborne/Ketamine"),
+         .init(name: "AirCard-iOS", author: "Johnny Franks", license: "MIT",
+               url: "https://github.com/Mak5er/AirCard-iOS"),
+         .init(name: "AirBeep", author: "LinkPass888", license: "GPL-3.0",
+               url: "https://github.com/LinkPass888/AirBeep"),
+-        .init(name: "Nugget", author: "leminlimez", license: "GPL-3.0",
+-              url: "https://github.com/leminlimez/Nugget"),
+-        .init(name: "GoldenNugget", author: "GoldensHQ", license: "AGPL-3.0",
+-              url: "https://github.com/GoldensHQ/GoldenNugget"),
+-        .init(name: "AirliftSilence", author: "YiHoooong", license: "MIT",
+-              url: "https://github.com/YiHoooong/AirliftSilence"),
+     ]
+ 
+     var body: some View {
+@@ -140,194 +123,16 @@ struct CreditsView: View {
+                     }
+                 }
+             }
+-
+-            Section {
+-                Text(L("NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries."))
+-                    .font(.footnote)
+-                    .foregroundStyle(.secondary)
+-            }
+         }
+         .navigationTitle(L("Credits & Licenses"))
+         .navigationBarTitleDisplayMode(.inline)
+     }
+ }
+ 
+-// MARK: - Sandbox Token (blobswap)
+-
+-struct SandboxTokenView: View {
+-    @State private var paths: [String] = Hotd0g.activeTokenPaths
+-    @State private var statusMessage: String?
+-    @State private var helperToken = Hotd0g.lastHelperToken
+-    @State private var isActivating = false
+-
+-    var body: some View {
+-        List {
+-            Section {
+-                Button {
+-                    activateAndCopy()
+-                } label: {
+-                    HStack(spacing: 8) {
+-                        if isActivating {
+-                            ProgressView()
+-                        } else {
+-                            Image(systemName: helperToken.isEmpty ? "bolt.horizontal.circle" : "checkmark.circle.fill")
+-                                .foregroundStyle(helperToken.isEmpty ? Color.accentColor : Color.green)
+-                        }
+-                        Text(isActivating ? L("Activating…") : L("Activate & Copy Token"))
+-                        Spacer(minLength: 0)
+-                    }
+-                }
+-                .disabled(isActivating)
+-
+-                if !helperToken.isEmpty {
+-                    HStack {
+-                        Text(helperToken)
+-                            .font(.system(.footnote, design: .monospaced))
+-                            .lineLimit(1)
+-                            .truncationMode(.middle)
+-                            .textSelection(.enabled)
+-                        Spacer(minLength: 8)
+-                        Button {
+-                            UIPasteboard.general.string = helperToken
+-                            statusMessage = L("Token copied to clipboard.")
+-                        } label: {
+-                            Image(systemName: "doc.on.doc")
+-                        }
+-                        .buttonStyle(.borderless)
+-                        .accessibilityLabel(L("Copy Token"))
+-                    }
+-                    Button(role: .destructive) {
+-                        Hotd0g.lastHelperToken = ""
+-                        helperToken = ""
+-                        statusMessage = L("Activation token cleared.")
+-                    } label: {
+-                        Label(L("Clear Activation Token"), systemImage: "trash")
+-                    }
+-                }
+-            } header: {
+-                Label(L("Activation Helper"), systemImage: "key.horizontal")
+-            } footer: {
+-                Text(L("Activate and copy a sandbox-extension token generated by Facet's hotd0g access. Other Bundle IDs (another Facet build or other hotd0g tools) can paste it here to run without the exact profile App ID. Requires a signing profile with the com.apple.developer.siri entitlement."))
+-            }
+-
+-            Section {
+-                Button {
+-                    pasteFromClipboard()
+-                } label: {
+-                    Label(L("Paste Token from Clipboard"), systemImage: "doc.on.clipboard")
+-                }
+-                if !paths.isEmpty {
+-                    Button(role: .destructive) {
+-                        Hotd0g.clearImportedTokens()
+-                        paths = []
+-                        statusMessage = L("Imported tokens cleared.")
+-                    } label: {
+-                        Label(L("Clear Imported Tokens"), systemImage: "trash")
+-                    }
+-                }
+-            } header: {
+-                Text(L("Import Token into This Bundle ID"))
+-            } footer: {
+-                Text(L("Paste a sandbox token copied from YangJiiii/blobswap (hotd0g helper) so Facet can run with any Bundle ID without needing the exact profile App ID."))
+-            }
+-
+-            if !paths.isEmpty {
+-                Section(L("Active Token Paths")) {
+-                    ForEach(paths, id: \.self) { p in
+-                        Text(p)
+-                            .font(.caption.monospaced())
+-                            .foregroundStyle(.secondary)
+-                    }
+-                }
+-            }
+-
+-            Section {
+-                Link(destination: URL(string: "https://github.com/YangJiiii/blobswap")!) {
+-                    Label("YangJiiii / blobswap", systemImage: "arrow.up.right.square")
+-                }
+-            }
+-        }
+-        .navigationTitle(L("Sandbox Token (blobswap)"))
+-        .navigationBarTitleDisplayMode(.inline)
+-        .onAppear {
+-            paths = Hotd0g.activeTokenPaths
+-            autoActivateIfNeeded()
+-        }
+-        .alert(Brand.name, isPresented: Binding(
+-            get: { statusMessage != nil },
+-            set: { if !$0 { statusMessage = nil } }
+-        )) {
+-            Button(L("OK")) { statusMessage = nil }
+-        } message: {
+-            Text(statusMessage ?? "")
+-        }
+-    }
+-
+-    private func autoActivateIfNeeded() {
+-        guard !isActivating else { return }
+-        guard !Hotd0g.isHelperActivatedThisSession || helperToken.isEmpty else { return }
+-        guard Hotd0g.isUnsandboxed || !Hotd0g.bundleMismatch() else { return }
+-        runActivation(copyToClipboard: false, showAlert: false)
+-    }
+-
+-    private func activateAndCopy() {
+-        runActivation(copyToClipboard: true, showAlert: true)
+-    }
+-
+-    private func runActivation(copyToClipboard: Bool, showAlert: Bool) {
+-        guard !isActivating else { return }
+-        isActivating = true
+-        DispatchQueue.global(qos: .userInitiated).async {
+-            let result = Hotd0g.activateHelper()
+-            DispatchQueue.main.async {
+-                isActivating = false
+-                if result.succeeded {
+-                    helperToken = result.combinedToken
+-                    if copyToClipboard {
+-                        UIPasteboard.general.string = result.combinedToken
+-                    }
+-                    paths = Hotd0g.activeTokenPaths
+-                    if showAlert {
+-                        if result.errors.isEmpty {
+-                            statusMessage = L("Activation succeeded. Token copied to clipboard.")
+-                        } else {
+-                            statusMessage = L("Token copied to clipboard, but some paths failed:") +
+-                                "\n" + result.errors.joined(separator: "\n")
+-                        }
+-                    }
+-                } else {
+-                    helperToken = Hotd0g.lastHelperToken
+-                    if showAlert {
+-                        let detail = result.errors.isEmpty ? "" : "\n" + result.errors.joined(separator: "\n")
+-                        statusMessage = L("Activation failed.") + detail
+-                    }
+-                }
+-            }
+-        }
+-    }
+-
+-    private func pasteFromClipboard() {
+-        guard let raw = UIPasteboard.general.string?.trimmingCharacters(in: .whitespacesAndNewlines),
+-              !raw.isEmpty else {
+-            statusMessage = L("Clipboard is empty.")
+-            return
+-        }
+-        let result = Hotd0g.importTokens(raw)
+-        paths = Hotd0g.activeTokenPaths
+-        if result.consumed > 0 {
+-            statusMessage = L("Token imported and activated.")
+-        } else {
+-            statusMessage = L("Invalid or expired sandbox token.")
+-        }
+-    }
+-}
+-
+ // MARK: - Diagnostics
+ 
+ struct DiagnosticsView: View {
+     @EnvironmentObject private var model: AppModel
+-    @EnvironmentObject private var springboard: SpringBoardModel
+-    @EnvironmentObject private var statusBar: StatusBarModel
+     @State private var text = ""
+     @State private var running = false
+     @State private var copied = false
+@@ -368,15 +173,7 @@ struct DiagnosticsView: View {
+     private func run() async {
+         running = true
+         await model.runDiagnostics()
+-        await springboard.runDiagnostics()
+-        await statusBar.runDiagnostics()
+-        let tone = await Task.detached { ToneStore.shared.diagnostics() }.value
+-        text = [
+-            "# Wallet", model.diagnostics,
+-            "\n# SpringBoard", springboard.diagnostics,
+-            "\n# Status Bar", statusBar.diagnostics,
+-            "\n# Call Tones", tone,
+-        ].joined(separator: "\n")
++        text = ["# Wallet", model.diagnostics].joined(separator: "\n")
+         running = false
+     }
+ }
+diff --git a/Sources/App/AppModel.swift b/Sources/App/AppModel.swift
+index e02a0c6..157a825 100644
+--- a/Sources/App/AppModel.swift
++++ b/Sources/App/AppModel.swift
+@@ -36,197 +36,31 @@ final class AppModel: ObservableObject {
+     @Published var busy = false
+     @Published var busyTitle = ""
+     @Published var diagnostics = ""
+-    @Published var isRespringing = false
++    @Published var hasScanned = false
++    @Published var hasLoadedBackups = false
+ 
+-    /// Present the WebKit-based NeoSpring respring (ported from GestaltX).
+-    func respring() {
+-        guard !isRespringing else { return }
+-        FacetLog.shared.append("[springboard] respring requested (NeoSpring)")
+-        isRespringing = true
+-    }
++    private var didBootstrap = false
+ 
+     var cardsRoot: String? { CardStore.shared.cardsRoot }
+     var accessMethod: String { CardStore.shared.accessMethod }
+ 
+-    func bootstrap() async {
+-        guard cards.isEmpty else { return }
++    /// Lightweight startup: installs logger and checks signing metadata without
++    /// scanning Wallet or acquiring any sandbox extensions automatically.
++    func bootstrap() {
++        guard !didBootstrap else { return }
++        didBootstrap = true
+         Hotd0g.installLogger()
+-        FacetLog.shared.append("[app] Facet \(Brand.version) (\(Brand.build)) · iOS \(UIDevice.current.systemVersion) · \(UIDevice.current.model)")
++        FacetLog.shared.append("[app] Facet \(Brand.version) (\(Brand.build)) Wallet-Hardened · iOS \(UIDevice.current.systemVersion) · \(UIDevice.current.model)")
+         FacetLog.shared.append("[app] signing: " + Hotd0g.signingSummary())
+         if Hotd0g.bundleMismatch() {
+-            FacetLog.shared.append("[app] the signature application-identifier belongs to another app; siriactionsd will refuse XPC (4097)")
++            FacetLog.shared.append("[app] signing application-identifier does not match bundle identifier; siriactionsd may refuse XPC (4097)")
+             alertMessage = L("Signing / Bundle ID mismatch: the system helper rejected the XPC connection. Set the app's Bundle ID to match your certificate's App ID when signing, or install via SideStore / AltStore / LiveContainer / a wildcard certificate.")
+         }
+-        await rescan(showSpinner: cards.isEmpty)
+-        await runSelfTestIfNeeded()
+-        await runFacetSelfTestIfNeeded()
+-        if ProcessInfo.processInfo.environment["FACET_RESPRING"] != nil {
+-            try? await Task.sleep(nanoseconds: 1_500_000_000)
+-            respring()
+-        }
+-    }
+-
+-    /// 命令行自检：-e '{"FACET_SELFTEST":"statusbar"}'。
+-    /// statusbar / tone / all 打印对应通道诊断。
+-    private func runFacetSelfTestIfNeeded() async {
+-        let env = ProcessInfo.processInfo.environment
+-        guard let mode = env["FACET_SELFTEST"], !mode.isEmpty else { return }
+-        NSLog("[Facet] selftest mode=%@", mode)
+-
+-        if mode == "statusbar" || mode == "all" {
+-            let diag: String = await Task.detached { StatusBarStore.shared.diagnostics() }.value
+-            NSLog("[Facet] statusBar diagnostics:\n%@", diag)
+-            FacetLog.shared.append("[selftest] statusbar:\n\(diag)")
+-        }
+-        if mode == "statuswrite" {
+-            var cfg = StatusBarConfig()
+-            cfg.carrierOn = true
+-            cfg.carrier = "FACET"
+-            cfg.batteryOn = true
+-            cfg.battery = 42
+-            let result: String = await Task.detached(priority: .userInitiated) {
+-                do {
+-                    try StatusBarStore.shared.apply(cfg) { NSLog("[Facet] %@", $0) }
+-                    return "ok"
+-                } catch {
+-                    return "failed: \(error.localizedDescription)"
+-                }
+-            }.value
+-            NSLog("[Facet] statuswrite %@", result)
+-            FacetLog.shared.append("[selftest] statuswrite \(result)")
+-        }
+-        if mode == "statusread" {
+-            let desc: String = await Task.detached(priority: .userInitiated) {
+-                let classic = "/private/var/mobile/Library/SpringBoard/statusBarOverrides"
+-                var parts: [String] = []
+-                if let data = (try? Hotd0g.readOptional(classic)) ?? nil {
+-                    parts.append("classic=\(FacetStatusBarDescribe(data))")
+-                } else {
+-                    parts.append("classic=absent")
+-                }
+-                if let archive = (try? Hotd0g.readOptional(StatusBarArchive.path)) ?? nil {
+-                    try? archive.write(to: URL(fileURLWithPath: NSHomeDirectory() + "/Documents/StatusBarOverrides.archive"))
+-                    let names = StatusBarArchive.carrierNames(from: archive)
+-                    let utf8 = archive.range(of: Data("FACET".utf8)) != nil
+-                    let utf16le = archive.range(of: Data([0x46,0x00,0x41,0x00,0x43,0x00,0x45,0x00,0x54,0x00])) != nil
+-                    let utf16be = archive.range(of: Data([0x00,0x46,0x00,0x41,0x00,0x43,0x00,0x45,0x00,0x54])) != nil
+-                    let head = archive.prefix(8).map { String(format: "%02x", $0) }.joined()
+-                    parts.append("archive=\(archive.count)B carrier=\(names?.primary ?? "-")/\(names?.secondary ?? "-") facet=\(utf8 || utf16le || utf16be) head=\(head)")
+-                } else {
+-                    parts.append("archive=absent")
+-                }
+-                return parts.joined(separator: " | ")
+-            }.value
+-            NSLog("[Facet] statusread %@", desc)
+-            FacetLog.shared.append("[selftest] statusread \(desc)")
+-        }
+-        if mode == "statusrestore" {
+-            let result: String = await Task.detached(priority: .userInitiated) {
+-                do {
+-                    try StatusBarStore.shared.restore { NSLog("[Facet] %@", $0) }
+-                    let cfg = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+-                        .appendingPathComponent("Facet/statusBar-config.json")
+-                    try? FileManager.default.removeItem(at: cfg)
+-                    return "restored"
+-                } catch {
+-                    return "failed: \(error.localizedDescription)"
+-                }
+-            }.value
+-            NSLog("[Facet] statusrestore %@", result)
+-            FacetLog.shared.append("[selftest] statusrestore \(result)")
+-        }
+-        if mode == "statusbars" {
+-            let bars = Int(env["FACET_BARS"] ?? "4") ?? 4
+-            let result: String = await Task.detached(priority: .userInitiated) {
+-                guard let data = StatusBarArchive.data(primaryCarrier: "FACET",
+-                                                       secondaryCarrier: nil,
+-                                                       primaryBars: bars,
+-                                                       secondaryBars: nil) else {
+-                    return "build failed"
+-                }
+-                do {
+-                    try Hotd0g.writeCreating(StatusBarArchive.path, data)
+-                    let readback = (try? Hotd0g.readOptional(StatusBarArchive.path)) ?? nil
+-                    return "wrote bars=\(bars) \(data.count)B readback=\(readback?.count ?? 0)B"
+-                } catch {
+-                    return "failed: \(error.localizedDescription)"
+-                }
+-            }.value
+-            NSLog("[Facet] statusbars %@", result)
+-            FacetLog.shared.append("[selftest] statusbars \(result)")
+-        }
+-        if mode == "statuscopy" {
+-            let result: String = await Task.detached(priority: .userInitiated) {
+-                let src = URL(fileURLWithPath: NSHomeDirectory() + "/Documents/test.archive")
+-                guard let data = try? Data(contentsOf: src) else { return "no test.archive" }
+-                do {
+-                    try Hotd0g.writeCreating(StatusBarArchive.path, data)
+-                    let readback = (try? Hotd0g.readOptional(StatusBarArchive.path)) ?? nil
+-                    return "copied \(data.count)B readback=\(readback?.count ?? 0)B"
+-                } catch {
+-                    return "failed: \(error.localizedDescription)"
+-                }
+-            }.value
+-            NSLog("[Facet] statuscopy %@", result)
+-            FacetLog.shared.append("[selftest] statuscopy \(result)")
+-        }
+-        if mode == "tone" || mode == "all" {
+-            let diag: String = await Task.detached { ToneStore.shared.diagnostics() }.value
+-            NSLog("[Facet] tone diagnostics:\n%@", diag)
+-        }
+-        if mode == "all" {
+-            let diag: String = await Task.detached { CardStore.shared.diagnostics() }.value
+-            NSLog("[Facet] card diagnostics:\n%@", diag)
+-        }
+-    }
+-
+-    /// 命令行自检：-e '{"CARDFACE_SELFTEST":"apply"}' 启动后直接把测试图写进一张卡，
+-    /// 方便用 devicectl --console 做无人值守验证；"restore" 则还原最近一次备份。
+-    private func runSelfTestIfNeeded() async {
+-        let env = ProcessInfo.processInfo.environment
+-        guard let mode = env["CARDFACE_SELFTEST"], !mode.isEmpty else { return }
+-        NSLog("[CardFace] selftest mode=%@", mode)
+-        guard let root = CardStore.shared.cardsRoot else {
+-            NSLog("[CardFace] selftest: no cards root")
+-            return
+-        }
+-        let wanted = env["CARDFACE_CARD"] ?? ""
+-        var card = cards.first { !wanted.isEmpty && $0.id.localizedCaseInsensitiveContains(wanted) }
+-        if card == nil {
+-            card = cards.first { $0.artworkHash != "-" && !$0.organization.contains("Apple") }
+-        }
+-        if card == nil { card = cards.first }
+-        guard let target = card else {
+-            NSLog("[CardFace] selftest: no cards")
+-            return
+-        }
+-        let dir = root + "/" + target.id + ".pkpass"
+-        let names = ((try? FileManager.default.contentsOfDirectory(atPath: dir)) ?? []).sorted()
+-        NSLog("[CardFace] selftest card=%@ org=%@ files=%@", target.id, target.organization,
+-              names.joined(separator: ","))
+-
+-        if mode == "restore" {
+-            if let backup = backups.first(where: { $0.cardID == target.id }) {
+-                await restore(backup)
+-                NSLog("[CardFace] selftest restored %@", backup.id)
+-            } else {
+-                NSLog("[CardFace] selftest: no backup for %@", target.id)
+-            }
+-            return
+-        }
+-
+-        let image = Skins.testImage(label: "SELFTEST \(target.id.prefix(8))")
+-        guard let png = Skins.png(from: Skins.normalize(image), size: Skins.cardSize) else {
+-            NSLog("[CardFace] selftest: png failed")
+-            return
+-        }
+-        await apply(pngData: png, to: target)
+-        NSLog("[CardFace] selftest done alert=%@", alertMessage ?? "-")
+-        let files = ((try? FileManager.default.contentsOfDirectory(atPath: dir)) ?? []).sorted()
+-        NSLog("[CardFace] selftest after files=%@", files.joined(separator: ","))
+     }
+ 
+     func rescan(showSpinner: Bool = true) async {
++        guard !busy else { return }
++        hasScanned = true
+         if showSpinner { busy = true; busyTitle = L("Scanning Wallet…") }
+         defer { busy = false }
+         let store = CardStore.shared
+@@ -243,6 +77,16 @@ final class AppModel: ObservableObject {
+             FacetLog.shared.append("[wallet] scan failed: \(error.localizedDescription)")
+         }
+         backups = await Task.detached { store.backups() }.value
++        hasLoadedBackups = true
++    }
++
++    func refreshBackupsOnly(showSpinner: Bool = false) async {
++        guard !busy else { return }
++        if showSpinner { busy = true; busyTitle = L("Loading Backups…") }
++        defer { busy = false }
++        let store = CardStore.shared
++        backups = await Task.detached(priority: .userInitiated) { store.backups() }.value
++        hasLoadedBackups = true
+     }
+ 
+     func apply(pngData: Data, to card: WalletCard) async {
+@@ -311,5 +155,4 @@ final class AppModel: ObservableObject {
+         diagnostics = text
+         busy = false
+     }
+-
+ }
+diff --git a/Sources/App/BackupsView.swift b/Sources/App/BackupsView.swift
+index d443b6f..0a81136 100644
+--- a/Sources/App/BackupsView.swift
++++ b/Sources/App/BackupsView.swift
+@@ -1,23 +1,13 @@
+ // SPDX-License-Identifier: GPL-3.0-only
+ //
+ //  BackupsView.swift
+-//  Unified center for all in-place system backups across Facet tools.
+-//  Because backups live inside their original /private/var/mobile/Library/...
+-//  directories, they remain intact and restorable even if Facet is deleted and reinstalled.
++//  Wallet pass in-place backup center (PR #72 reload-loop fix applied).
+ //
+ 
+ import SwiftUI
+ 
+ struct BackupsView: View {
+     @EnvironmentObject private var model: AppModel
+-    @EnvironmentObject private var springboard: SpringBoardModel
+-    @EnvironmentObject private var statusBar: StatusBarModel
+-    @EnvironmentObject private var tones: ToneModel
+-    @EnvironmentObject private var iconTheme: IconThemeModel
+-    @EnvironmentObject private var badges: BadgeModel
+-    @EnvironmentObject private var homeOrganizer: HomeOrganizerModel
+-
+-    @State private var refreshTick = UUID()
+ 
+     private static let dateFormatter: DateFormatter = {
+         let f = DateFormatter()
+@@ -25,51 +15,32 @@ struct BackupsView: View {
+         return f
+     }()
+ 
+-    private func formatDate(_ date: Date?) -> String? {
+-        guard let date else { return nil }
+-        return Self.dateFormatter.string(from: date)
+-    }
+-
+-    private var hasAnyBackup: Bool {
+-        !homeOrganizer.snapshots.isEmpty
+-            || homeOrganizer.hasOriginalBackup
+-            || !model.backups.isEmpty
+-            || iconTheme.hasLayoutBackup
+-            || badges.hasBackup
+-            || statusBar.hasBackup
+-            || springboard.hasBackup
+-            || tones.hasBackup
+-    }
+-
+     var body: some View {
+         List {
+-            if !homeOrganizer.snapshots.isEmpty || homeOrganizer.hasOriginalBackup {
+-                Section(L("AI Home Organizer")) {
+-                    ForEach(homeOrganizer.snapshots) { snap in
+-                        SnapshotRestoreRow(
+-                            snap: snap,
+-                            dateText: Self.dateFormatter.string(from: snap.createdAt),
+-                            busy: homeOrganizer.busy
+-                        ) {
+-                            Task { await homeOrganizer.restoreSnapshot(snap) }
+-                        } onDelete: {
+-                            homeOrganizer.deleteSnapshot(snap)
+-                        }
+-                    }
+-
+-                    if homeOrganizer.hasOriginalBackup {
+-                        SystemBackupActionRow(
+-                            title: L("Restore Original Layout"),
+-                            subtitle: formatDate(homeOrganizer.originalBackupDate),
+-                            busy: homeOrganizer.busy
+-                        ) {
+-                            Task { await homeOrganizer.restoreOriginal() }
++            if !model.hasLoadedBackups && model.cardsRoot == nil {
++                Section {
++                    VStack(spacing: 12) {
++                        Image(systemName: "clock.arrow.circlepath")
++                            .font(.system(size: 32, weight: .light))
++                            .foregroundStyle(.secondary)
++                        Text(L("Wallet Backups Not Loaded")).font(.headline)
++                        Text(L("Tap below to read existing in-place Wallet card backups."))
++                            .font(.footnote)
++                            .foregroundStyle(.secondary)
++                            .multilineTextAlignment(.center)
++                        Button {
++                            Task { await model.refreshBackupsOnly(showSpinner: true) }
++                        } label: {
++                            Label(L("Load Wallet Backups"), systemImage: "arrow.clockwise")
+                         }
++                        .buttonStyle(.borderedProminent)
++                        .disabled(model.busy)
+                     }
++                    .frame(maxWidth: .infinity)
++                    .padding(.vertical, 20)
++                    .listRowBackground(Color.clear)
+                 }
+-            }
+-
+-            if !model.backups.isEmpty {
++            } else if !model.backups.isEmpty {
+                 Section(L("Wallet Card Face")) {
+                     ForEach(model.backups) { entry in
+                         BackupRow(
+@@ -84,92 +55,13 @@ struct BackupsView: View {
+                         )
+                     }
+                 }
+-            }
+-
+-            if iconTheme.hasLayoutBackup {
+-                Section(L("Custom App Icons")) {
+-                    let countText = iconTheme.records.isEmpty
+-                        ? nil
+-                        : String(format: L("%d apps"), iconTheme.records.count)
+-                    let sub = [formatDate(iconTheme.backupDate), countText]
+-                        .compactMap { $0 }
+-                        .joined(separator: " · ")
+-                    SystemBackupActionRow(
+-                        title: L("Remove All Custom Icons & Restore Layout"),
+-                        subtitle: sub.isEmpty ? nil : sub,
+-                        busy: iconTheme.busy
+-                    ) {
+-                        Task { await iconTheme.restoreAll() }
+-                    }
+-                }
+-            }
+ 
+-            if badges.hasBackup {
+-                Section(L("App Badges")) {
+-                    let snap = badges.backupSnapshot
+-                    let sub = [
+-                        formatDate(snap?.createdAt),
+-                        snap.map { String(format: L("%d apps"), $0.badges.count) },
+-                    ].compactMap { $0 }.joined(separator: " · ")
+-                    SystemBackupActionRow(
+-                        title: L("Restore backed-up app badges"),
+-                        subtitle: sub.isEmpty ? nil : sub,
+-                        busy: badges.busy
+-                    ) {
+-                        Task { await badges.restoreBackup() }
+-                    }
+-                }
+-            }
+-
+-            if statusBar.hasBackup {
+-                Section(L("Status Bar")) {
+-                    SystemBackupActionRow(
+-                        title: L("Restore original status bar"),
+-                        subtitle: formatDate(statusBar.backupDate),
+-                        busy: statusBar.busy
+-                    ) {
+-                        Task { await statusBar.restoreOriginal() }
+-                    }
+-                }
+-            }
+-
+-            if springboard.hasBackup(for: [.camera]) {
+-                Section(L("Camera")) {
+-                    SystemBackupActionRow(
+-                        title: L("Restore original preferences"),
+-                        subtitle: formatDate(springboard.backupDate(for: [.camera])),
+-                        busy: springboard.busy
+-                    ) {
+-                        Task { await springboard.restoreOriginal(domains: [.camera]) }
+-                    }
+-                }
+-            }
+-
+-            if springboard.hasBackup(for: [.springboard, .globalPreferences]) {
+-                Section(L("System Tweaks")) {
+-                    SystemBackupActionRow(
+-                        title: L("Restore original preferences"),
+-                        subtitle: formatDate(springboard.backupDate(for: [.springboard, .globalPreferences])),
+-                        busy: springboard.busy
+-                    ) {
+-                        Task { await springboard.restoreOriginal(domains: [.springboard, .globalPreferences]) }
+-                    }
+-                }
+-            }
+-
+-            if tones.hasBackup {
+-                Section(L("Call Recording Tones")) {
+-                    SystemBackupActionRow(
+-                        title: L("Restore original tones"),
+-                        subtitle: formatDate(tones.backupDate),
+-                        busy: tones.busy || tones.locked == true
+-                    ) {
+-                        Task { await tones.restore() }
+-                    }
++                Section {
++                    EmptyView()
++                } footer: {
++                    Text(L("All backups are saved in-place inside the target system directories, so they can still be restored after reinstalling Facet."))
+                 }
+-            }
+-
+-            if !hasAnyBackup {
++            } else {
+                 Section {
+                     VStack(spacing: 8) {
+                         Image(systemName: "clock.arrow.circlepath")
+@@ -185,137 +77,40 @@ struct BackupsView: View {
+                     .padding(.vertical, 24)
+                     .listRowBackground(Color.clear)
+                 }
+-            } else {
+-                Section {
+-                    EmptyView()
+-                } footer: {
+-                    Text(L("All backups are saved in-place inside the target system directories, so they can still be restored after reinstalling Facet."))
+-                }
+             }
+         }
+-        .id(refreshTick)
+         .navigationTitle(L("Backups"))
++        .toolbar {
++            ToolbarItem(placement: .topBarTrailing) {
++                Button {
++                    Task { await model.refreshBackupsOnly(showSpinner: true) }
++                } label: {
++                    Image(systemName: "arrow.clockwise")
++                }
++                .disabled(model.busy)
++            }
++        }
+         .task {
+-            await reloadAllInPlaceBackups()
++            if model.cardsRoot != nil && !model.hasLoadedBackups {
++                await model.refreshBackupsOnly(showSpinner: false)
++            }
+         }
+         .refreshable {
+-            await reloadAllInPlaceBackups()
++            await model.refreshBackupsOnly(showSpinner: false)
+         }
+         .overlay {
+-            if let active = activeBusyState {
+-                BusyOverlay(title: active.title, log: active.log)
++            if model.busy {
++                BusyOverlay(title: model.busyTitle, log: model.log)
+             }
+         }
+         .alert(Brand.name, isPresented: Binding(
+-            get: { activeAlertMessage != nil },
+-            set: { if !$0 { clearAllAlerts() } }
++            get: { model.alertMessage != nil },
++            set: { if !$0 { model.alertMessage = nil } }
+         )) {
+-            if anyWantsRespring {
+-                Button(L("Refresh SpringBoard")) {
+-                    clearAllAlerts()
+-                    model.respring()
+-                }
+-                Button(L("Later"), role: .cancel) {
+-                    clearAllAlerts()
+-                }
+-            } else {
+-                Button(L("OK")) {
+-                    clearAllAlerts()
+-                }
+-            }
++            Button(L("OK")) { model.alertMessage = nil }
+         } message: {
+-            Text(activeAlertMessage ?? "")
+-        }
+-    }
+-
+-    private var activeBusyState: (title: String, log: [String])? {
+-        if homeOrganizer.busy { return (homeOrganizer.busyTitle, homeOrganizer.log) }
+-        if model.busy { return (model.busyTitle, model.log) }
+-        if iconTheme.busy { return (iconTheme.busyTitle, iconTheme.log) }
+-        if badges.busy { return (badges.busyTitle, badges.log) }
+-        if statusBar.busy { return (statusBar.busyTitle, statusBar.log) }
+-        if springboard.busy { return (springboard.busyTitle, springboard.log) }
+-        if tones.busy { return (tones.busyTitle, tones.log) }
+-        return nil
+-    }
+-
+-    private var activeAlertMessage: String? {
+-        homeOrganizer.alertMessage
+-            ?? model.alertMessage
+-            ?? iconTheme.alertMessage
+-            ?? badges.alertMessage
+-            ?? statusBar.alertMessage
+-            ?? springboard.alertMessage
+-            ?? tones.alertMessage
+-    }
+-
+-    private var anyWantsRespring: Bool {
+-        homeOrganizer.suggestRespring
+-            || iconTheme.offerRespring
+-            || badges.suggestRespring
+-            || statusBar.offerRespring
+-            || springboard.suggestRespring
+-    }
+-
+-    private func clearAllAlerts() {
+-        homeOrganizer.alertMessage = nil; homeOrganizer.suggestRespring = false
+-        model.alertMessage = nil
+-        iconTheme.alertMessage = nil; iconTheme.offerRespring = false
+-        badges.alertMessage = nil; badges.suggestRespring = false
+-        statusBar.alertMessage = nil; statusBar.offerRespring = false
+-        springboard.alertMessage = nil; springboard.suggestRespring = false
+-        tones.alertMessage = nil
+-        refreshTick = UUID()
+-    }
+-
+-    private func reloadAllInPlaceBackups() async {
+-        homeOrganizer.refreshSnapshots()
+-        await model.rescan(showSpinner: false)
+-        await iconTheme.refreshApps()
+-        await tones.refresh()
+-        refreshTick = UUID()
+-    }
+-}
+-
+-private struct SystemBackupActionRow: View {
+-    let title: String
+-    let subtitle: String?
+-    let busy: Bool
+-    let onConfirm: () -> Void
+-    @State private var confirm = false
+-
+-    var body: some View {
+-        HStack(spacing: 12) {
+-            Image(systemName: "arrow.uturn.backward")
+-                .font(.system(size: 14, weight: .medium))
+-                .foregroundStyle(.primary)
+-                .frame(width: 30, height: 30)
+-                .facetGlassSurface(cornerRadius: 8)
+-
+-            VStack(alignment: .leading, spacing: 2) {
+-                Text(title)
+-                    .font(.subheadline)
+-                    .foregroundStyle(.primary)
+-                if let subtitle, !subtitle.isEmpty {
+-                    Text(subtitle)
+-                        .font(.caption.monospacedDigit())
+-                        .foregroundStyle(.secondary)
+-                }
+-            }
+-            Spacer()
+-            Button(L("Restore")) {
+-                confirm = true
+-            }
+-            .font(.footnote.weight(.medium))
+-            .facetGlassButton()
+-            .controlSize(.small)
+-            .disabled(busy)
+-            .confirmationDialog(title, isPresented: $confirm, titleVisibility: .visible) {
+-                Button(L("Restore"), action: onConfirm)
+-                Button(L("Cancel"), role: .cancel) {}
+-            }
++            Text(model.alertMessage ?? "")
+         }
+-        .padding(.vertical, 2)
+     }
+ }
+ 
+diff --git a/Sources/App/CardFaceApp.swift b/Sources/App/CardFaceApp.swift
+index b5f9cf6..be05303 100644
+--- a/Sources/App/CardFaceApp.swift
++++ b/Sources/App/CardFaceApp.swift
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-3.0-only
+ //
+-//  FacetApp.swift
++//  CardFaceApp.swift
+ //
+ 
+ import SwiftUI
+@@ -8,27 +8,11 @@ import SwiftUI
+ @main
+ struct FacetApp: App {
+     @StateObject private var model = AppModel()
+-    @StateObject private var springboard = SpringBoardModel()
+-    @StateObject private var statusBar = StatusBarModel()
+-    @StateObject private var tones = ToneModel()
+-    @StateObject private var iconTheme = IconThemeModel()
+-    @StateObject private var badges = BadgeModel()
+-    @StateObject private var homeOrganizer = HomeOrganizerModel()
+-
+-    init() {
+-        Hotd0g.consumeSavedTokens()
+-    }
+ 
+     var body: some Scene {
+         WindowGroup {
+             RootView()
+                 .environmentObject(model)
+-                .environmentObject(springboard)
+-                .environmentObject(statusBar)
+-                .environmentObject(tones)
+-                .environmentObject(iconTheme)
+-                .environmentObject(badges)
+-                .environmentObject(homeOrganizer)
+         }
+     }
+ }
+diff --git a/Sources/App/RootView.swift b/Sources/App/RootView.swift
+index 44a250d..e9569fc 100644
+--- a/Sources/App/RootView.swift
++++ b/Sources/App/RootView.swift
+@@ -24,22 +24,10 @@ struct RootView: View {
+                 .tag(2)
+         }
+         .tint(.blue)
+-        .task { await model.bootstrap() }
++        .task { model.bootstrap() }
+         .sheet(isPresented: Binding(get: { !acceptedWelcome }, set: { _ in })) {
+             WelcomeView { acceptedWelcome = true }
+         }
+-        .fullScreenCover(isPresented: $model.isRespringing) {
+-            NeoSpringView()
+-        }
+-        .onAppear {
+-            if RespringBridge.consumePending() {
+-                model.respring()
+-            }
+-        }
+-        .onReceive(NotificationCenter.default.publisher(for: .facetTriggerRespring)) { _ in
+-            _ = RespringBridge.consumePending()
+-            model.respring()
+-        }
+     }
+ }
+ 
+diff --git a/Sources/App/ToolsView.swift b/Sources/App/ToolsView.swift
+index e82ee82..6b4772f 100644
+--- a/Sources/App/ToolsView.swift
++++ b/Sources/App/ToolsView.swift
+@@ -1,61 +1,12 @@
+ // SPDX-License-Identifier: GPL-3.0-only
+ //
+ //  ToolsView.swift
+-//  The Tools home: one row per tool.
++//  Wallet-focused Tools home.
+ //
+ 
+ import SwiftUI
+ 
+ struct ToolsView: View {
+-    @EnvironmentObject private var model: AppModel
+-
+-    // Each section's rows, sorted by localized title length (short → long) at render time.
+-    private var systemTools: [ToolEntry] {
+-        ToolEntry.sortedByTitle([
+-            ToolEntry(icon: "square.grid.2x2",
+-                      title: L("Custom App Icons"),
+-                      detail: L("Replace icons & auto-hide originals"),
+-                      destination: AnyView(IconThemeTool())),
+-            ToolEntry(icon: "sparkles",
+-                      title: L("AI Home Organizer"),
+-                      detail: L("AI grouping, sorting & layout snapshots"),
+-                      destination: AnyView(HomeOrganizerTool())),
+-            ToolEntry(icon: "app.badge",
+-                      title: L("App Badges"),
+-                      detail: L("Customize or clear Home Screen red badges"),
+-                      destination: AnyView(BadgeTool())),
+-            ToolEntry(icon: "cellularbars",
+-                      title: L("Status Bar"),
+-                      detail: L("Carrier, battery and bars (dual-SIM)"),
+-                      destination: AnyView(StatusBarTool())),
+-            ToolEntry(icon: "camera.aperture",
+-                      title: L("Camera"),
+-                      detail: L("Hidden camera switches"),
+-                      destination: AnyView(SpringBoardTool(domains: [.camera], titleKey: "Camera"))),
+-            ToolEntry(icon: "slider.horizontal.3",
+-                      title: L("System Tweaks"),
+-                      detail: L("Hidden preference toggles"),
+-                      destination: AnyView(SpringBoardTool(domains: [.springboard, .globalPreferences, .coreAnimation, .pasteboard, .accessibility, .safari], titleKey: "System Tweaks"))),
+-            ToolEntry(icon: "waveform",
+-                      title: L("Call Recording Tones"),
+-                      detail: L("Silence the disclosure beeps"),
+-                      destination: AnyView(CallToneTool())),
+-        ])
+-    }
+-
+-    private var utilityTools: [ToolEntry] {
+-        ToolEntry.sortedByTitle([
+-            ToolEntry(icon: "arrow.clockwise",
+-                      title: L("Refresh SpringBoard"),
+-                      detail: L("Reload the home screen to apply system changes"),
+-                      action: { model.respring() }),
+-            ToolEntry(icon: "terminal",
+-                      title: L("Session Log"),
+-                      detail: L("What each operation did"),
+-                      destination: AnyView(LogView())),
+-        ])
+-    }
+-
+     var body: some View {
+         List {
+             Section(L("Wallet")) {
+@@ -68,70 +19,18 @@ struct ToolsView: View {
+                 }
+             }
+ 
+-            Section(L("System")) {
+-                ForEach(systemTools) { tool in
+-                    toolRow(tool)
+-                }
+-            }
+-
+             Section {
+-                ForEach(utilityTools) { tool in
+-                    toolRow(tool)
++                NavigationLink {
++                    LogView()
++                } label: {
++                    ToolRow(icon: "terminal",
++                            title: L("Session Log"),
++                            detail: L("What each operation did"))
+                 }
+             }
+         }
+         .navigationTitle(Brand.name)
+     }
+-
+-    @ViewBuilder
+-    private func toolRow(_ tool: ToolEntry) -> some View {
+-        if let destination = tool.destination {
+-            NavigationLink {
+-                destination
+-            } label: {
+-                ToolRow(icon: tool.icon, title: tool.title, detail: tool.detail)
+-            }
+-        } else if let action = tool.action {
+-            Button(action: action) {
+-                ToolRow(icon: tool.icon, title: tool.title, detail: tool.detail)
+-            }
+-        }
+-    }
+-}
+-
+-/// One tool row's data; sorted by title length within its section.
+-private struct ToolEntry: Identifiable {
+-    let id = UUID()
+-    let icon: String
+-    let title: String
+-    let detail: String
+-    var destination: AnyView?
+-    var action: (() -> Void)?
+-
+-    init(icon: String, title: String, detail: String, destination: AnyView? = nil, action: (() -> Void)? = nil) {
+-        self.icon = icon
+-        self.title = title
+-        self.detail = detail
+-        self.destination = destination
+-        self.action = action
+-    }
+-
+-    /// Short → long by the title's actual rendered width (so "AI 整理桌面" sorts by how wide it
+-    /// really is, not its raw character count), keeping the original order for ties.
+-    static func sortedByTitle(_ entries: [ToolEntry]) -> [ToolEntry] {
+-        let font = UIFont.preferredFont(forTextStyle: .body)
+-        func width(_ s: String) -> CGFloat {
+-            (s as NSString).size(withAttributes: [.font: font]).width
+-        }
+-        return entries.enumerated()
+-            .sorted { lhs, rhs in
+-                let lw = width(lhs.element.title)
+-                let rw = width(rhs.element.title)
+-                if abs(lw - rw) > 0.5 { return lw < rw }
+-                return lhs.offset < rhs.offset
+-            }
+-            .map(\.element)
+-    }
+ }
+ 
+ struct ToolRow: View {
+diff --git a/Sources/App/WalletCardTool.swift b/Sources/App/WalletCardTool.swift
+index be69549..8a5b2c7 100644
+--- a/Sources/App/WalletCardTool.swift
++++ b/Sources/App/WalletCardTool.swift
+@@ -36,8 +36,27 @@ struct WalletCardTool: View {
+                     Text(L("Cards"))
+                 }
+             } else if model.errorText == nil {
+-                Section {
+-                    HStack { Spacer(); ProgressView(); Spacer() }
++                if !model.hasScanned {
++                    Section {
++                        VStack(alignment: .leading, spacing: 10) {
++                            Text(L("Tap Scan Wallet to list your passes and pick a single card to customize. Nothing is modified until you write a new card face."))
++                                .font(.footnote)
++                                .foregroundStyle(.secondary)
++                            Button {
++                                Task { await model.rescan() }
++                            } label: {
++                                Label(L("Scan Wallet"), systemImage: "magnifyingglass")
++                                    .frame(maxWidth: .infinity)
++                            }
++                            .buttonStyle(.borderedProminent)
++                            .disabled(model.busy)
++                        }
++                        .padding(.vertical, 6)
++                    }
++                } else {
++                    Section {
++                        HStack { Spacer(); ProgressView(); Spacer() }
++                    }
+                 }
+             }
+         }
+diff --git a/Sources/App/WelcomeView.swift b/Sources/App/WelcomeView.swift
+index 38d5133..14c3b8e 100644
+--- a/Sources/App/WelcomeView.swift
++++ b/Sources/App/WelcomeView.swift
+@@ -1,7 +1,7 @@
+ // SPDX-License-Identifier: GPL-3.0-only
+ //
+ //  WelcomeView.swift
+-//  First-run introduction and disclaimer.
++//  First-run introduction and disclaimer (Wallet-only hardened build).
+ //
+ 
+ import SwiftUI
+@@ -17,7 +17,7 @@ struct WelcomeView: View {
+                         BrandMark(size: 52)
+                         VStack(alignment: .leading, spacing: 4) {
+                             Text(L("Welcome to Facet")).font(.title3.bold())
+-                            Text(L("A toolbox for your iPhone")).font(.subheadline).foregroundStyle(.secondary)
++                            Text(L("Wallet Card Face (Hardened)")).font(.subheadline).foregroundStyle(.secondary)
+                         }
+                     }
+                     .padding(.vertical, 8)
+@@ -26,23 +26,21 @@ struct WelcomeView: View {
+                 Section(L("What it does")) {
+                     featureRow("creditcard", L("Wallet Card Face"),
+                                L("Replace the artwork on your Wallet passes with your own image."))
+-                    featureRow("switch.2", L("SpringBoard Tweaks"),
+-                               L("Flip hidden SpringBoard preferences, such as always showing the Dynamic Island in screenshots."))
+-                    featureRow("phone.badge.waveform", L("Call Recording Tones"),
+-                               L("Silence the call-recording disclosure tones, with a one-tap restore."))
++                    featureRow("clock.arrow.circlepath", L("Original Backup & Rollback"),
++                               L("Automatically backs up original artwork before writing, preserves the earliest original backup, and rolls back if writing fails."))
+                 }
+ 
+                 Section(L("Compatibility")) {
+                     LabeledContent(L("Supported"), value: Brand.osRange)
+                     LabeledContent("iOS", value: UIDevice.current.systemVersion)
+-                    Text(L("No pairing file, no computer and no jailbreak. A plain self-signed certificate is enough; the Siri entitlement is optional. Available features vary by iOS version, device and signing."))
++                    Text(L("Wallet-only hardened build. No automatic scan on launch, no external network calls, and no transferable sandbox token export."))
+                         .font(.footnote).foregroundStyle(.secondary)
+                 }
+ 
+                 Section(L("Before you start")) {
+-                    Text(L("Back up your device before making changes. Modifying system files carries a risk of SpringBoard crashes, Recovery Mode, or data loss."))
+-                    Text(L("Some changes only take effect after you force-quit the affected app or restart the device."))
+-                    Text(L("These are unofficial changes to system files. Use only on a device you own, and you assume all risk. The developer is not responsible for bootloops or data loss."))
++                    Text(L("Back up your device before making changes. Modifying system files carries a risk of unexpected Wallet behavior or data loss."))
++                    Text(L("After writing, swipe up to force-quit Wallet and reopen it, or the cached artwork will not refresh. The original is backed up automatically."))
++                    Text(L("These are unofficial changes to system files. Use only on a device you own, and you assume all risk."))
+                     Text(L("This software is provided as-is without warranty, under the GNU GPL v3."))
+                         .font(.footnote).foregroundStyle(.secondary)
+                 }
+diff --git a/Sources/Core/CardBackupEngine.swift b/Sources/Core/CardBackupEngine.swift
+new file mode 100644
+index 0000000..7f4a983
+--- /dev/null
++++ b/Sources/Core/CardBackupEngine.swift
+@@ -0,0 +1,422 @@
++// SPDX-License-Identifier: GPL-3.0-only
++//
++//  CardBackupEngine.swift
++//  Pure-Foundation backup, safe legacy migration, original-preserving pruning,
++//  verified write with automatic rollback, and validated restore for Wallet passes.
++//
++
++import Foundation
++import CryptoKit
++
++struct BackupManifest: Codable {
++    struct Entry: Codable {
++        let kind: String      // skin / cache
++        let target: String
++        let existed: Bool
++        let storage: String?
++    }
++    let id: String
++    let cardID: String
++    let cardName: String
++    let createdAt: TimeInterval
++    let direction: String
++    let entries: [Entry]
++}
++
++enum CardBackupError: LocalizedError {
++    case invalidInput(String)
++    case io(String)
++    case rolledBack(String)
++    case rollbackFailed(primary: String, rollback: String)
++
++    var errorDescription: String? {
++        switch self {
++        case .invalidInput(let s):
++            return s
++        case .io(let s):
++            return s
++        case .rolledBack(let s):
++            return "\(s)（已自动回滚到写入前备份）"
++        case .rollbackFailed(let primary, let rollback):
++            return "\(primary)（自动回滚失败：\(rollback)，请从备份页手动还原）"
++        }
++    }
++}
++
++struct LegacyMigrationReport: Equatable {
++    var migratedItems: Int = 0
++    var failedItems: Int = 0
++    var migratedIndex: Bool = false
++    var removedLegacyBackupsDir: Bool = false
++    var removedLegacyIndex: Bool = false
++}
++
++struct ApplyTransactionResult: Equatable {
++    let written: Int
++    let verified: Int
++    let artworkHash: String
++    let backupID: String
++}
++
++enum CardBackupEngine {
++    static let supportedArtStems = ["cardbackgroundcombined", "background", "diffuse", "strip"]
++    static let cacheExtensions = [".cache", ".pkcache"]
++    static let cacheLeaves = ["FrontFace", "Preview", "PlaceHolder"]
++
++    static func isSupportedArtName(_ name: String) -> Bool {
++        guard !name.isEmpty, !name.contains("/"), !name.contains("..") else { return false }
++        let lower = name.lowercased()
++        guard lower.hasSuffix(".png") || lower.hasSuffix(".pdf") else { return false }
++        return supportedArtStems.contains(where: { lower.hasPrefix($0) })
++    }
++
++    static func digest(_ data: Data) -> String {
++        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
++    }
++
++    static func stamp(_ date: Date = Date()) -> String {
++        let f = DateFormatter()
++        f.locale = Locale(identifier: "en_US_POSIX")
++        f.dateFormat = "yyyyMMdd-HHmmss"
++        return f.string(from: date)
++    }
++
++    /// Always retains the earliest backup (original pre-first-edit artwork) for a card
++    /// alongside the newest `keep - 1` backups, pruning only intermediate snapshots.
++    static func backupIDsToPrune(entriesNewestFirst: [BackupEntry], cardID: String, keep: Int) -> [String] {
++        guard keep >= 1 else { return [] }
++        let cardEntries = entriesNewestFirst
++            .filter { $0.cardID == cardID }
++            .sorted { lhs, rhs in
++                if lhs.createdAt != rhs.createdAt { return lhs.createdAt > rhs.createdAt }
++                return lhs.id > rhs.id
++            }
++        guard cardEntries.count > keep else { return [] }
++        if keep == 1 {
++            return cardEntries.dropLast().map(\.id)
++        }
++        let newestCount = keep - 1
++        let middle = cardEntries[newestCount..<(cardEntries.count - 1)]
++        return middle.map(\.id)
++    }
++
++    /// Migrates legacy sandbox backups into in-place backups without deleting any
++    /// legacy item unless its destination copy is verified present.
++    @discardableResult
++    static func migrateLegacyBackups(
++        legacyBase: URL,
++        destBase: URL,
++        fileManager fm: FileManager = .default,
++        ensureDirectory: (String) throws -> Void
++    ) -> LegacyMigrationReport {
++        var report = LegacyMigrationReport()
++        let destBackups = destBase.appendingPathComponent("Backups", isDirectory: true)
++        let legacyBackups = legacyBase.appendingPathComponent("Backups", isDirectory: true)
++
++        if fm.fileExists(atPath: legacyBackups.path),
++           let items = try? fm.contentsOfDirectory(at: legacyBackups, includingPropertiesForKeys: nil),
++           !items.isEmpty {
++            do {
++                try ensureDirectory(destBackups.path)
++            } catch {
++                report.failedItems = items.count
++                return report
++            }
++            for item in items {
++                let target = destBackups.appendingPathComponent(item.lastPathComponent, isDirectory: true)
++                if !fm.fileExists(atPath: target.path) {
++                    do {
++                        try fm.copyItem(at: item, to: target)
++                    } catch {
++                        report.failedItems += 1
++                        continue
++                    }
++                }
++                guard fm.fileExists(atPath: target.path) else {
++                    report.failedItems += 1
++                    continue
++                }
++                do {
++                    try fm.removeItem(at: item)
++                    report.migratedItems += 1
++                } catch {
++                    report.failedItems += 1
++                }
++            }
++            if report.failedItems == 0,
++               let remaining = try? fm.contentsOfDirectory(atPath: legacyBackups.path),
++               remaining.isEmpty {
++                if (try? fm.removeItem(at: legacyBackups)) != nil {
++                    report.removedLegacyBackupsDir = true
++                }
++            }
++        }
++
++        let legacyIndex = legacyBase.appendingPathComponent("applied.json")
++        let destIndex = destBase.appendingPathComponent("applied.json")
++        if fm.fileExists(atPath: legacyIndex.path) && !fm.fileExists(atPath: destIndex.path) {
++            do {
++                try ensureDirectory(destBase.path)
++                try fm.copyItem(at: legacyIndex, to: destIndex)
++                if fm.fileExists(atPath: destIndex.path) {
++                    report.migratedIndex = true
++                    if (try? fm.removeItem(at: legacyIndex)) != nil {
++                        report.removedLegacyIndex = true
++                    }
++                }
++            } catch {
++                // Keep legacyIndex untouched on copy failure.
++            }
++        }
++        return report
++    }
++
++    /// Backs up existing artwork + caches, writes replacements, invalidates caches,
++    /// verifies readback, and automatically rolls back from the published backup if
++    /// any write or verification fails after touching live files.
++    static func applyWithRollback(
++        cardsRoot: URL,
++        backupsDirectory: URL,
++        cardID: String,
++        cardName: String,
++        skins: [String: Data],
++        fileManager fm: FileManager = .default,
++        writeFile: (URL, Data) throws -> Void = { url, data in try data.write(to: url) },
++        readFile: (URL) throws -> Data = { url in try Data(contentsOf: url) },
++        log: (String) -> Void
++    ) throws -> ApplyTransactionResult {
++        guard !cardID.isEmpty, !cardID.contains("/"), !cardID.contains("..") else {
++            throw CardBackupError.invalidInput("卡片标识无效")
++        }
++        guard !skins.isEmpty else {
++            throw CardBackupError.invalidInput("没有可替换的卡面文件")
++        }
++        for name in skins.keys {
++            guard isSupportedArtName(name) else {
++                throw CardBackupError.invalidInput("不支持的卡面文件名：\(name)")
++            }
++        }
++        let passDir = cardsRoot.appendingPathComponent(cardID + ".pkpass", isDirectory: true)
++        guard fm.fileExists(atPath: passDir.path) else {
++            throw CardBackupError.io("目标卡包目录不存在")
++        }
++
++        let backupID = "\(cardID)-\(stamp())-\(UUID().uuidString)"
++        let backupDir = backupsDirectory.appendingPathComponent(backupID, isDirectory: true)
++        var entries: [BackupManifest.Entry] = []
++        var published = false
++        defer {
++            if !published {
++                try? fm.removeItem(at: backupDir)
++            }
++        }
++
++        // 1. Back up target skin files and cache files before touching any live pass file.
++        try fm.createDirectory(at: backupDir.appendingPathComponent("files", isDirectory: true),
++                               withIntermediateDirectories: true)
++        for (name, _) in skins.sorted(by: { $0.key < $1.key }) {
++            let target = passDir.appendingPathComponent(name)
++            let existed = fm.fileExists(atPath: target.path)
++            if existed {
++                let stored = "skin__" + name
++                do {
++                    try fm.copyItem(at: target, to: backupDir.appendingPathComponent("files/" + stored))
++                } catch {
++                    throw CardBackupError.io("备份 \(name) 失败：\(error.localizedDescription)")
++                }
++            }
++            entries.append(.init(kind: "skin", target: name, existed: existed,
++                                 storage: existed ? "skin__" + name : nil))
++        }
++
++        var cacheTargets: [URL] = []
++        for ext in cacheExtensions {
++            let cacheDir = cardsRoot.appendingPathComponent(cardID + ext, isDirectory: true)
++            var isDir: ObjCBool = false
++            guard fm.fileExists(atPath: cacheDir.path, isDirectory: &isDir), isDir.boolValue else { continue }
++            for leaf in cacheLeaves {
++                let target = cacheDir.appendingPathComponent(leaf)
++                let existed = fm.fileExists(atPath: target.path)
++                if existed {
++                    guard try target.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else {
++                        throw CardBackupError.io("缓存不是普通文件：\(leaf)")
++                    }
++                    let stored = "cache__\(ext)__\(leaf)"
++                    try fm.copyItem(at: target, to: backupDir.appendingPathComponent("files/" + stored))
++                }
++                entries.append(.init(kind: "cache", target: "\(ext)|\(leaf)", existed: existed,
++                                     storage: existed ? "cache__\(ext)__\(leaf)" : nil))
++                cacheTargets.append(target)
++            }
++        }
++
++        let manifest = BackupManifest(id: backupID, cardID: cardID, cardName: cardName,
++                                      createdAt: Date().timeIntervalSince1970, direction: "flash",
++                                      entries: entries)
++        let manifestData = try JSONEncoder().encode(manifest)
++        try manifestData.write(to: backupDir.appendingPathComponent("manifest.json"), options: .atomic)
++        published = true
++
++        // 2-4. Write skins, invalidate caches, and verify readback; roll back on any failure.
++        var touchedLiveFiles = false
++        do {
++            var written = 0
++            for (name, data) in skins.sorted(by: { $0.key < $1.key }) {
++                let target = passDir.appendingPathComponent(name)
++                touchedLiveFiles = true
++                do {
++                    try writeFile(target, data)
++                    written += 1
++                } catch {
++                    throw CardBackupError.io("写 \(name) 失败：\(error.localizedDescription)")
++                }
++            }
++            log("已写入 \(written) 个皮肤文件")
++
++            let corrupted = Data("corrupted".utf8)
++            for target in cacheTargets {
++                touchedLiveFiles = true
++                try writeFile(target, corrupted)
++            }
++
++            var verified = 0
++            for (name, expected) in skins.sorted(by: { $0.key < $1.key }) {
++                let actual = try readFile(passDir.appendingPathComponent(name))
++                guard actual == expected else {
++                    throw CardBackupError.io("回读 \(name) 内容不一致")
++                }
++                verified += 1
++            }
++
++            let primary = skins["cardBackgroundCombined@3x.png"]
++                ?? skins["cardBackgroundCombined@2x.png"]
++                ?? skins["cardBackgroundCombined.pdf"]
++                ?? skins.sorted(by: { $0.key < $1.key }).first?.value
++                ?? Data()
++            let hash = digest(primary)
++            log("校验通过 \(verified)/\(skins.count) 个文件 sha256=\(hash.prefix(12))…")
++            return ApplyTransactionResult(written: written, verified: verified,
++                                          artworkHash: hash, backupID: backupID)
++        } catch {
++            guard touchedLiveFiles else { throw error }
++            log("写入或校验中断，正在自动回滚到本次写前备份…")
++            let rollbackResult: Result<Int, Error>
++            do {
++                let (_, restoredCount) = try restoreFromBackupDirectory(
++                    backupDir: backupDir,
++                    backupID: backupID,
++                    cardsRoot: cardsRoot,
++                    fileManager: fm,
++                    writeFile: writeFile,
++                    readFile: readFile,
++                    log: log
++                )
++                rollbackResult = .success(restoredCount)
++            } catch let rollbackErr {
++                rollbackResult = .failure(rollbackErr)
++            }
++            switch rollbackResult {
++            case .success(let restoredCount):
++                log("自动回滚完成，已恢复 \(restoredCount) 个文件")
++                throw CardBackupError.rolledBack(error.localizedDescription)
++            case .failure(let rollbackErr):
++                log("自动回滚失败：\(rollbackErr.localizedDescription)")
++                throw CardBackupError.rollbackFailed(primary: error.localizedDescription,
++                                                     rollback: rollbackErr.localizedDescription)
++            }
++        }
++    }
++
++    static func restoreFromBackupDirectory(
++        backupDir: URL,
++        backupID: String,
++        cardsRoot: URL,
++        fileManager fm: FileManager = .default,
++        writeFile: (URL, Data) throws -> Void = { url, data in try data.write(to: url) },
++        readFile: (URL) throws -> Data = { url in try Data(contentsOf: url) },
++        log: (String) -> Void
++    ) throws -> (cardID: String, restoredCount: Int) {
++        let manifestURL = backupDir.appendingPathComponent("manifest.json")
++        guard let data = try? Data(contentsOf: manifestURL),
++              let manifest = try? JSONDecoder().decode(BackupManifest.self, from: data) else {
++            throw CardBackupError.io("备份清单读不出来")
++        }
++        guard manifest.id == backupID,
++              !manifest.cardID.isEmpty,
++              !manifest.cardID.contains("/"),
++              !manifest.cardID.contains(".."),
++              manifest.entries.contains(where: { $0.kind == "skin" }) else {
++            throw CardBackupError.io("备份清单无效")
++        }
++        let passDir = cardsRoot.appendingPathComponent(manifest.cardID + ".pkpass", isDirectory: true)
++        guard fm.fileExists(atPath: passDir.path) else {
++            throw CardBackupError.io("目标卡包目录不存在")
++        }
++
++        // Pre-read all original payloads before modifying any live file.
++        var operations: [(target: URL, original: Data?)] = []
++        for entry in manifest.entries {
++            let target: URL
++            if entry.kind == "skin", isSupportedArtName(entry.target) {
++                target = passDir.appendingPathComponent(entry.target)
++            } else if entry.kind == "cache" {
++                let parts = entry.target.components(separatedBy: "|")
++                guard parts.count == 2,
++                      cacheExtensions.contains(parts[0]),
++                      cacheLeaves.contains(parts[1]) else {
++                    throw CardBackupError.io("缓存备份清单无效")
++                }
++                let cacheDir = cardsRoot.appendingPathComponent(manifest.cardID + parts[0], isDirectory: true)
++                guard fm.fileExists(atPath: cacheDir.path) else {
++                    continue
++                }
++                target = cacheDir.appendingPathComponent(parts[1])
++            } else {
++                throw CardBackupError.io("无法识别备份项")
++            }
++
++            if fm.fileExists(atPath: target.path) {
++                guard try target.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else {
++                    throw CardBackupError.io("还原目标不是普通文件")
++                }
++            }
++
++            if entry.existed {
++                guard let storage = entry.storage, !storage.contains("/"), !storage.contains("..") else {
++                    throw CardBackupError.io("缺少备份文件名")
++                }
++                let source = backupDir.appendingPathComponent("files/" + storage)
++                let original = try StoredFile.readIfPresent(source)
++                if entry.kind == "cache", original == nil {
++                    log("旧备份缺少缓存 \(entry.target)，保留现有缓存")
++                    continue
++                }
++                guard let original, entry.kind != "skin" || !original.isEmpty else {
++                    throw CardBackupError.io("缺少有效卡面备份：\(entry.target)")
++                }
++                operations.append((target, original))
++            } else {
++                operations.append((target, nil))
++            }
++        }
++
++        var restored = 0
++        for (target, original) in operations {
++            if let original {
++                try writeFile(target, original)
++                guard try readFile(target) == original else {
++                    throw CardBackupError.io("还原校验失败：\(target.lastPathComponent)")
++                }
++                restored += 1
++            } else if fm.fileExists(atPath: target.path) {
++                try fm.removeItem(at: target)
++            }
++        }
++        log("还原 \(restored) 个文件")
++        return (manifest.cardID, restored)
++    }
++
++    static func redactedScanLogLine(count: Int) -> String {
++        "[wallet] scan: \(count) pass(es) found"
++    }
++}
+diff --git a/Sources/Core/CardStore.swift b/Sources/Core/CardStore.swift
+index 85350b9..52afbac 100644
+--- a/Sources/Core/CardStore.swift
++++ b/Sources/Core/CardStore.swift
+@@ -3,14 +3,11 @@
+ //  CardStore.swift
+ //  钱包卡面的读取、写入、缓存失效与备份还原。
+ //
+-//  通道：hotd0g（WCLab 2.x 实现）。到 /private/var/mobile/Library 走
+-//  com.apple.FileProvider.LocalStorage 的 `fid=<inode>` 路由，先用
+-//  /private/var/mobile 锚点逐级 readdir 求出 inode，再让 siriactionsd 发租约。
++//  通道：hotd0g（Wallet Passes 限定范围）。
+ //
+ 
+ import Foundation
+ import UIKit
+-import CryptoKit
+ 
+ enum CardStoreError: LocalizedError {
+     case lease(String)
+@@ -64,26 +61,14 @@ final class CardStore {
+     private func migrateLegacyBackupsIfNeeded(to root: String) {
+         let destBase = URL(fileURLWithPath: root, isDirectory: true)
+             .appendingPathComponent(".facet-backups", isDirectory: true)
+-        let destBackups = destBase.appendingPathComponent("Backups", isDirectory: true)
+-        let legacyBackups = legacyBaseDirectory.appendingPathComponent("Backups", isDirectory: true)
+-        if fm.fileExists(atPath: legacyBackups.path),
+-           let items = try? fm.contentsOfDirectory(at: legacyBackups, includingPropertiesForKeys: nil),
+-           !items.isEmpty {
+-            try? Hotd0g.ensureDirectory(destBackups.path)
+-            for item in items {
+-                let target = destBackups.appendingPathComponent(item.lastPathComponent, isDirectory: true)
+-                if !fm.fileExists(atPath: target.path) {
+-                    try? fm.copyItem(at: item, to: target)
+-                }
+-            }
+-            try? fm.removeItem(at: legacyBackups)
+-        }
+-        let legacyIndex = legacyBaseDirectory.appendingPathComponent("applied.json")
+-        let destIndex = destBase.appendingPathComponent("applied.json")
+-        if fm.fileExists(atPath: legacyIndex.path) && !fm.fileExists(atPath: destIndex.path) {
+-            try? Hotd0g.ensureDirectory(destBase.path)
+-            try? fm.copyItem(at: legacyIndex, to: destIndex)
+-            try? fm.removeItem(at: legacyIndex)
++        let report = CardBackupEngine.migrateLegacyBackups(
++            legacyBase: legacyBaseDirectory,
++            destBase: destBase,
++            fileManager: fm,
++            ensureDirectory: { try Hotd0g.ensureDirectory($0) }
++        )
++        if report.migratedItems > 0 || report.failedItems > 0 {
++            FacetLog.shared.append("[wallet] legacy migration: migrated=\(report.migratedItems) failed=\(report.failedItems)")
+         }
+     }
+ 
+@@ -97,7 +82,6 @@ final class CardStore {
+         var failures: [String] = []
+         for candidate in candidates {
+             do {
+-                // Same AirBeep shim the other tools use: one clean XPC client.
+                 try Hotd0g.grant(candidate)
+             } catch {
+                 failures.append("\(candidate): \(error.localizedDescription)")
+@@ -115,9 +99,9 @@ final class CardStore {
+             }
+             cardsRoot = root
+             passesRoot = (root as NSString).deletingLastPathComponent
+-            accessMethod = "hotd0g · AirBeep shim"
++            accessMethod = "hotd0g · Wallet-scoped"
+             migrateLegacyBackupsIfNeeded(to: root)
+-            FacetLog.shared.append("[wallet] grant \(root) via \(accessMethod)")
++            FacetLog.shared.append("[wallet] grant acquired via \(accessMethod)")
+             return root
+         }
+         FacetLog.shared.append("[wallet] lease failed: " + failures.joined(separator: " | "))
+@@ -142,7 +126,7 @@ final class CardStore {
+             let meta = readPassJSON(dir)
+             let art = readFirstArt(dir)
+             let thumb = art.flatMap(Skins.image(fromArt:)).flatMap { Skins.thumbnail(fromImage: $0) }
+-            let hash = art.map { Self.digest($0) } ?? "-"
++            let hash = art.map { CardBackupEngine.digest($0) } ?? "-"
+             cards.append(WalletCard(
+                 id: id,
+                 directory: dir,
+@@ -156,10 +140,7 @@ final class CardStore {
+             ))
+         }
+         if cards.isEmpty { throw CardStoreError.noCards }
+-        FacetLog.shared.append("[wallet] scan: \(cards.count) pass(es) in \(root)")
+-        for card in cards {
+-            FacetLog.shared.append("[wallet] \(card.displayName) · \(card.id.prefix(10)) · art=\(card.artworkHash.prefix(10))")
+-        }
++        FacetLog.shared.append(CardBackupEngine.redactedScanLogLine(count: cards.count))
+         return cards
+     }
+ 
+@@ -175,7 +156,7 @@ final class CardStore {
+         let root = try acquire()
+         let passDir = root + "/" + card.id + ".pkpass"
+         guard fm.fileExists(atPath: passDir) else {
+-            throw CardStoreError.io("\(passDir) 不存在")
++            throw CardStoreError.io("目标卡包目录不存在")
+         }
+         guard let image = UIImage(data: pngData) else {
+             throw CardStoreError.io("图片解码失败")
+@@ -187,111 +168,27 @@ final class CardStore {
+         }
+         var skins: [String: Data] = [:]
+         for item in plan { skins[item.name] = item.data }
+-        FacetLog.shared.append("[wallet] apply → \(card.displayName)")
++        FacetLog.shared.append("[wallet] apply started (\(skins.count) file(s))")
+         log("按卡内现有文件生成 \(skins.count) 个卡面：\(skins.keys.sorted().joined(separator: ", "))")
+ 
+-        let stamp = Self.stamp()
+-        let backupID = "\(card.id)-\(stamp)-\(UUID().uuidString)"
+-        let backupDir = backupsDirectory.appendingPathComponent(backupID, isDirectory: true)
+-        var entries: [BackupManifest.Entry] = []
+-        var published = false
+-        // 清单发布前没有改动原卡，只清理本次未完成的备份。发布后即使写入失败也要保留。
+-        defer {
+-            if !published {
+-                try? fm.removeItem(at: backupDir)
+-            }
+-        }
+-
+-        // 1. 备份被覆盖的文件
+-        try fm.createDirectory(at: backupDir.appendingPathComponent("files"),
+-                               withIntermediateDirectories: true)
+-        for (name, _) in skins.sorted(by: { $0.key < $1.key }) {
+-            let target = passDir + "/" + name
+-            let existed = fm.fileExists(atPath: target)
+-            if existed {
+-                let stored = "skin__" + name
+-                do {
+-                    try fm.copyItem(atPath: target,
+-                                    toPath: backupDir.appendingPathComponent("files/" + stored).path)
+-                } catch {
+-                    throw CardStoreError.io("备份 \(name) 失败：\(error.localizedDescription)")
+-                }
+-            }
+-            entries.append(.init(kind: "skin", target: name, existed: existed, storage: existed ? "skin__" + name : nil))
+-        }
+-
+-        // 先备份缓存，清单落盘后才允许修改卡面，确保中途失败也能在列表找到备份。
+-        var cacheTargets: [URL] = []
+-        for ext in [".cache", ".pkcache"] {
+-            let cacheDir = root + "/" + card.id + ext
+-            var isDir: ObjCBool = false
+-            guard fm.fileExists(atPath: cacheDir, isDirectory: &isDir), isDir.boolValue else { continue }
+-            for leaf in ["FrontFace", "Preview", "PlaceHolder"] {
+-                let target = cacheDir + "/" + leaf
+-                let existed = fm.fileExists(atPath: target)
+-                if existed {
+-                    let url = URL(fileURLWithPath: target)
+-                    guard try url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else {
+-                        throw CardStoreError.io("缓存不是普通文件：\(leaf)")
+-                    }
+-                    let stored = "cache__\(ext)__\(leaf)"
+-                    try fm.copyItem(atPath: target,
+-                                    toPath: backupDir.appendingPathComponent("files/" + stored).path)
+-                }
+-                entries.append(.init(kind: "cache", target: "\(ext)|\(leaf)", existed: existed,
+-                                     storage: existed ? "cache__\(ext)__\(leaf)" : nil))
+-                cacheTargets.append(URL(fileURLWithPath: target))
+-            }
+-        }
+-        let manifest = BackupManifest(id: backupID, cardID: card.id, cardName: card.displayName,
+-                                      createdAt: Date().timeIntervalSince1970, direction: "flash",
+-                                      entries: entries)
+-        let manifestData = try JSONEncoder().encode(manifest)
+-        try manifestData.write(to: backupDir.appendingPathComponent("manifest.json"), options: .atomic)
+-        published = true
+-
+-        // 2. 写入皮肤
+-        var written = 0
+-        for (name, data) in skins.sorted(by: { $0.key < $1.key }) {
+-            let target = passDir + "/" + name
+-            do {
+-                try data.write(to: URL(fileURLWithPath: target))
+-                written += 1
+-            } catch {
+-                throw CardStoreError.io("写 \(name) 失败：\(error.localizedDescription)")
+-            }
+-        }
+-        log("已写入 \(written) 个皮肤文件")
+-
+-        // 3. 失效缓存
+-        let corrupted = Data("corrupted".utf8)
+-        for target in cacheTargets {
+-            try corrupted.write(to: target)
+-        }
++        try Hotd0g.ensureDirectory(backupsDirectory.path)
++        let tx = try CardBackupEngine.applyWithRollback(
++            cardsRoot: URL(fileURLWithPath: root, isDirectory: true),
++            backupsDirectory: backupsDirectory,
++            cardID: card.id,
++            cardName: card.displayName,
++            skins: skins,
++            fileManager: fm,
++            log: log
++        )
+ 
+-        // 4. 回读校验
+-        var verified = 0
+-        for (name, expected) in skins {
+-            let actual = try Data(contentsOf: URL(fileURLWithPath: passDir + "/" + name))
+-            guard actual == expected else {
+-                throw CardStoreError.io("回读 \(name) 内容不一致")
+-            }
+-            verified += 1
+-        }
+-        let primary = skins["cardBackgroundCombined@3x.png"]
+-            ?? skins["cardBackgroundCombined@2x.png"]
+-            ?? skins["cardBackgroundCombined.pdf"]
+-            ?? skins.first?.value ?? Data()
+-        let hash = Self.digest(primary)
+-        log("校验通过 \(verified)/\(skins.count) 个文件 sha256=\(hash.prefix(12))…")
+-
+-        // 5. 所有卡面校验成功后才更新索引。
+         var index = loadAppliedIndex()
+         index[card.id] = Date().timeIntervalSince1970
+         saveAppliedIndex(index)
+         pruneBackups(cardID: card.id, keep: 8)
++        FacetLog.shared.append("[wallet] apply verified \(tx.verified)/\(skins.count) file(s) sha256=\(tx.artworkHash.prefix(12))…")
+ 
+-        return ApplyResult(written: written, artworkHash: hash, backupID: backupID)
++        return ApplyResult(written: tx.written, artworkHash: tx.artworkHash, backupID: tx.backupID)
+     }
+ 
+     // MARK: - 备份
+@@ -322,85 +219,23 @@ final class CardStore {
+     func restore(backupID: String, log: @escaping (String) -> Void) throws -> Int {
+         let root = try acquire()
+         let dir = backupsDirectory.appendingPathComponent(backupID, isDirectory: true)
+-        let manifestURL = dir.appendingPathComponent("manifest.json")
+-        guard let data = try? Data(contentsOf: manifestURL),
+-              let manifest = try? JSONDecoder().decode(BackupManifest.self, from: data) else {
+-            throw CardStoreError.io("备份清单读不出来")
+-        }
+-        let passDir = root + "/" + manifest.cardID + ".pkpass"
+-        guard fm.fileExists(atPath: passDir) else {
+-            throw CardStoreError.io("\(passDir) 不在了")
+-        }
+-        // 在修改任何卡面前读取全部原件。旧版本可能只留下清单，缺少缓存副本。
+-        var operations: [(target: URL, original: Data?)] = []
+-        guard manifest.id == backupID, !manifest.cardID.contains("/"),
+-              manifest.entries.contains(where: { $0.kind == "skin" }) else {
+-            throw CardStoreError.io("备份清单无效")
+-        }
+-        for entry in manifest.entries {
+-            let target: URL
+-            if entry.kind == "skin", !entry.target.contains("/"), Self.artKind(for: entry.target) != nil {
+-                target = URL(fileURLWithPath: passDir).appendingPathComponent(entry.target)
+-            } else if entry.kind == "cache" {
+-                let parts = entry.target.components(separatedBy: "|")
+-                guard parts.count == 2, [".cache", ".pkcache"].contains(parts[0]),
+-                      ["FrontFace", "Preview", "PlaceHolder"].contains(parts[1]) else {
+-                    throw CardStoreError.io("缓存备份清单无效")
+-                }
+-                let cacheDir = root + "/" + manifest.cardID + parts[0]
+-                // 系统可能已清理整个缓存目录，此时无需重建缓存。
+-                guard fm.fileExists(atPath: cacheDir) else {
+-                    continue
+-                }
+-                target = URL(fileURLWithPath: cacheDir).appendingPathComponent(parts[1])
+-            } else {
+-                throw CardStoreError.io("无法识别备份项")
+-            }
+-            if fm.fileExists(atPath: target.path) {
+-                guard try target.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else {
+-                    throw CardStoreError.io("还原目标不是普通文件")
+-                }
+-            }
+-            if entry.existed {
+-                guard let storage = entry.storage, !storage.contains("/") else {
+-                    throw CardStoreError.io("缺少备份文件名")
+-                }
+-                let source = dir.appendingPathComponent("files/" + storage)
+-                let original = try StoredFile.readIfPresent(source)
+-                if entry.kind == "cache", original == nil {
+-                    log("旧备份缺少缓存 \(entry.target)，保留现有缓存")
+-                    continue
+-                }
+-                guard let original, entry.kind != "skin" || !original.isEmpty else {
+-                    throw CardStoreError.io("缺少有效卡面备份：\(entry.target)")
+-                }
+-                operations.append((target, original))
+-            } else {
+-                operations.append((target, nil))
+-            }
+-        }
+-
+-        var restored = 0
+-        for (target, original) in operations {
+-            if let original {
+-                try original.write(to: target)
+-                guard try Data(contentsOf: target) == original else {
+-                    throw CardStoreError.io("还原校验失败：\(target.lastPathComponent)")
+-                }
+-                restored += 1
+-            } else if fm.fileExists(atPath: target.path) {
+-                try fm.removeItem(at: target)
+-            }
+-        }
+-        log("还原 \(restored) 个文件")
++        let (cardID, restored) = try CardBackupEngine.restoreFromBackupDirectory(
++            backupDir: dir,
++            backupID: backupID,
++            cardsRoot: URL(fileURLWithPath: root, isDirectory: true),
++            fileManager: fm,
++            log: log
++        )
+         var index = loadAppliedIndex()
+-        index.removeValue(forKey: manifest.cardID)
++        index.removeValue(forKey: cardID)
+         saveAppliedIndex(index)
++        FacetLog.shared.append("[wallet] restore completed (\(restored) file(s))")
+         return restored
+     }
+ 
+     func deleteBackup(backupID: String) {
+         _ = try? acquire()
++        guard !backupID.isEmpty, !backupID.contains("/"), !backupID.contains("..") else { return }
+         Hotd0g.removeDirectoryRecursive(backupsDirectory.appendingPathComponent(backupID, isDirectory: true).path)
+     }
+ 
+@@ -409,7 +244,7 @@ final class CardStore {
+     func diagnostics() -> String {
+         var lines: [String] = ["signing: " + Hotd0g.signingSummary()]
+         lines.append("connect: " + (Hotd0g.connect() ? "ok" : "failed"))
+-        lines.append("cardsRoot: \(cardsRoot ?? "-")")
++        lines.append("cardsRoot: \(cardsRoot != nil ? "ready" : "-")")
+         for path in candidates {
+             do { try Hotd0g.grant(path); lines.append("grant(\(path)) = ok") }
+             catch { lines.append("grant(\(path)) = \(error.localizedDescription)") }
+@@ -452,17 +287,14 @@ final class CardStore {
+     }
+ 
+     private static func artKind(for name: String) -> ArtKind? {
++        guard CardBackupEngine.isSupportedArtName(name) else { return nil }
+         let lower = name.lowercased()
+-        guard lower.hasSuffix(".png") || lower.hasSuffix(".pdf") else { return nil }
+-        let stems = ["cardbackgroundcombined", "background", "diffuse", "strip"]
+-        guard stems.contains(where: { lower.hasPrefix($0) }) else { return nil }
+         if lower.hasSuffix(".pdf") { return .pdf }
+         if lower.contains("@3x") { return .png(CGSize(width: 1536, height: 969)) }
+         if lower.contains("@2x") { return .png(CGSize(width: 1024, height: 646)) }
+         return .png(CGSize(width: 512, height: 323))
+     }
+ 
+-    /// 卡里实际有哪些卡面文件就生成哪些，避免给 PDF-only 的八达通塞 PNG 反而没用。
+     private static func artPlan(in dir: String, image: UIImage, fileManager fm: FileManager) -> [SkinFile] {
+         let names = (try? fm.contentsOfDirectory(atPath: dir)) ?? []
+         var out: [SkinFile] = []
+@@ -519,35 +351,11 @@ final class CardStore {
+     }
+ 
+     private func pruneBackups(cardID: String, keep: Int) {
+-        let all = backups().filter { $0.cardID == cardID }
+-        for entry in all.dropFirst(keep) {
+-            deleteBackup(backupID: entry.id)
++        let pruneIDs = CardBackupEngine.backupIDsToPrune(entriesNewestFirst: backups(),
++                                                         cardID: cardID,
++                                                         keep: keep)
++        for id in pruneIDs {
++            deleteBackup(backupID: id)
+         }
+     }
+-
+-    private static func digest(_ data: Data) -> String {
+-        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+-    }
+-
+-    private static func stamp() -> String {
+-        let f = DateFormatter()
+-        f.locale = Locale(identifier: "en_US_POSIX")
+-        f.dateFormat = "yyyyMMdd-HHmmss"
+-        return f.string(from: Date())
+-    }
+-}
+-
+-struct BackupManifest: Codable {
+-    struct Entry: Codable {
+-        let kind: String      // skin / cache
+-        let target: String
+-        let existed: Bool
+-        let storage: String?
+-    }
+-    let id: String
+-    let cardID: String
+-    let cardName: String
+-    let createdAt: TimeInterval
+-    let direction: String
+-    let entries: [Entry]
+ }
+diff --git a/Sources/Core/Hotd0g.swift b/Sources/Core/Hotd0g.swift
+index fc44f75..c0a8f38 100644
+--- a/Sources/Core/Hotd0g.swift
++++ b/Sources/Core/Hotd0g.swift
+@@ -1,12 +1,9 @@
+ // SPDX-License-Identifier: GPL-3.0-only
+ //
+ //  Hotd0g.swift
+-//  Swift wrapper over the AirBeep hotd0g shim (Hotd0gShim.{h,m}).
+-//
+-//  The shim reconnects after an interrupted/invalidated XPC connection and
+-//  writes files in place with open(O_WRONLY|O_TRUNC) instead of Foundation's
+-//  atomic temp-file + rename, which the granted sandbox extension does not
+-//  always cover. Facet's status-bar and call-tone tools go through it.
++//  Wallet-scoped Swift wrapper over Hotd0gShim.{h,m}.
++//  Transferable token export/import, media/container traversal,
++//  and immutable-flag operations are intentionally omitted in this hardened build.
+ //
+ 
+ import Foundation
+@@ -36,6 +33,9 @@ enum Hotd0gError: LocalizedError {
+ }
+ 
+ enum Hotd0g {
++    private static let cardsRootFallback = "/private/var/mobile/Library/Passes/Cards"
++    private static let passesRootFallback = "/private/var/mobile/Library/Passes"
++
+     // MARK: - Dictionary helpers
+ 
+     private static func dict(_ value: Any?) -> [String: Any] {
+@@ -59,29 +59,6 @@ enum Hotd0g {
+         }
+     }
+ 
+-    // MARK: - External sandbox tokens (blobswap / hotd0g helper compatibility)
+-
+-    private static let tokenDefaultsKey = "Facet.sandboxTokens.v1"
+-    private static let tokenLock = NSLock()
+-    private static var consumedRoots: Set<String> = []
+-
+-    static var activeTokenPaths: [String] {
+-        tokenLock.lock()
+-        defer { tokenLock.unlock() }
+-        return consumedRoots.sorted()
+-    }
+-
+-    static var savedTokenStrings: [String] {
+-        UserDefaults.standard.stringArray(forKey: tokenDefaultsKey) ?? []
+-    }
+-
+-    private static func extractPath(from token: String) -> String? {
+-        let parts = token.split(separator: ";")
+-        guard let last = parts.last else { return nil }
+-        let path = String(last).trimmingCharacters(in: .whitespacesAndNewlines)
+-        return path.hasPrefix("/") ? path : nil
+-    }
+-
+     private static func normalizePath(_ path: String) -> String {
+         var p = path
+         while p.count > 1 && p.hasSuffix("/") { p.removeLast() }
+@@ -89,178 +66,19 @@ enum Hotd0g {
+         return p
+     }
+ 
+-    static func hasTokenCoverage(for path: String) -> Bool {
+-        if isUnsandboxed { return true }
+-        let target = normalizePath(path)
+-        tokenLock.lock()
+-        let roots = consumedRoots
+-        tokenLock.unlock()
+-        for root in roots {
+-            if target == root || target.hasPrefix(root + "/") {
+-                return true
+-            }
+-        }
+-        return false
+-    }
+-
+-    /// Consumes any previously saved external sandbox tokens on launch.
+-    @discardableResult
+-    static func consumeSavedTokens() -> [String] {
+-        let saved = savedTokenStrings
+-        guard !saved.isEmpty else { return [] }
+-        var okRoots: Set<String> = []
+-        for raw in saved {
+-            if hd_consume_token(raw) >= 0, let p = extractPath(from: raw) {
+-                okRoots.insert(normalizePath(p))
+-            }
+-        }
+-        tokenLock.lock()
+-        consumedRoots.formUnion(okRoots)
+-        let all = consumedRoots.sorted()
+-        tokenLock.unlock()
+-        return all
+-    }
+-
+-    /// Parses one or more newline-separated sandbox-extension tokens (e.g. copied
+-    /// from YangJiiii/blobswap), consumes them immediately, and persists valid ones.
+-    @discardableResult
+-    static func importTokens(_ raw: String) -> (consumed: Int, paths: [String]) {
+-        let candidates = raw
+-            .components(separatedBy: .newlines)
+-            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+-            .filter { !$0.isEmpty }
+-
+-        var validTokens = savedTokenStrings
+-        var consumedCount = 0
+-        var addedPaths: [String] = []
+-
+-        for tok in candidates {
+-            if hd_consume_token(tok) >= 0 {
+-                consumedCount += 1
+-                if let p = extractPath(from: tok) {
+-                    let norm = normalizePath(p)
+-                    tokenLock.lock()
+-                    consumedRoots.insert(norm)
+-                    tokenLock.unlock()
+-                    addedPaths.append(norm)
+-                }
+-                if !validTokens.contains(tok) {
+-                    validTokens.append(tok)
+-                }
+-            }
+-        }
+-        if consumedCount > 0 {
+-            UserDefaults.standard.set(validTokens, forKey: tokenDefaultsKey)
+-        }
+-        return (consumedCount, addedPaths)
+-    }
+-
+-    static func clearImportedTokens() {
+-        UserDefaults.standard.removeObject(forKey: tokenDefaultsKey)
+-        tokenLock.lock()
+-        consumedRoots.removeAll()
+-        tokenLock.unlock()
+-    }
+-
+-    // MARK: - Activation helper (issue tokens for other Bundle IDs)
+-
+-    /// Roots granted and issued by the activation helper, matching
+-    /// YangJiiii/blobswap's hotd0g helper.
+-    static let helperRoots = [
+-        "/private/var/mobile/Containers/Data/Application",
+-        "/private/var/mobile/Media",
+-        "/private/var/mobile/Library",
+-    ]
+-
+-    private static let helperTokenDefaultsKey = "Facet.helperToken.v1"
+-    private static var helperActivatedFlag = false
+-
+-    static var isHelperActivatedThisSession: Bool {
+-        tokenLock.lock()
+-        defer { tokenLock.unlock() }
+-        return helperActivatedFlag
+-    }
+-
+-    static var lastHelperToken: String {
+-        get { UserDefaults.standard.string(forKey: helperTokenDefaultsKey) ?? "" }
+-        set {
+-            if newValue.isEmpty {
+-                UserDefaults.standard.removeObject(forKey: helperTokenDefaultsKey)
+-                tokenLock.lock()
+-                helperActivatedFlag = false
+-                tokenLock.unlock()
+-            } else {
+-                UserDefaults.standard.set(newValue, forKey: helperTokenDefaultsKey)
+-            }
+-        }
+-    }
+-
+-    struct HelperActivationResult {
+-        let tokens: [String]
+-        let paths: [String]
+-        let errors: [String]
+-
+-        var combinedToken: String { tokens.joined(separator: "\n") }
+-        var succeeded: Bool { !tokens.isEmpty }
+-    }
+-
+-    /// Grants the three supported roots and issues transferable read-write
+-    /// sandbox-extension tokens that another Bundle ID can consume through
+-    /// `importTokens(_:)`. Mirrors the activation helper in
+-    /// YangJiiii/blobswap, so a different Bundle ID (including another Facet
+-    /// build) can run alongside this one on a single explicit App ID profile.
+-    static func activateHelper() -> HelperActivationResult {
+-        var tokens: [String] = []
+-        var paths: [String] = []
+-        var errors: [String] = []
+-
+-        for root in helperRoots {
+-            var resolved = normalizePath(root)
+-            if !hasTokenCoverage(for: root) {
+-                let grant = dict(hd_grant_path(root))
+-                guard grant["ok"] as? Bool == true else {
+-                    let detail = grant["detail"] as? String ?? "unknown"
+-                    errors.append(root + ": " + detail)
+-                    continue
+-                }
+-                if let granted = grant["path"] as? String, !granted.isEmpty {
+-                    resolved = normalizePath(granted)
+-                }
+-            }
+-            guard let token = hd_issue_token(resolved), !token.isEmpty else {
+-                errors.append(root + ": " + L("Could not issue token."))
+-                continue
+-            }
+-            if hd_consume_token(token) < 0 {
+-                errors.append(root + ": " + L("Issued token could not be consumed."))
+-                continue
+-            }
+-            tokens.append(token)
+-            paths.append(resolved)
+-        }
+-
+-        let combined = tokens.joined(separator: "\n")
+-        if !combined.isEmpty {
+-            lastHelperToken = combined
+-            tokenLock.lock()
+-            helperActivatedFlag = true
+-            tokenLock.unlock()
++    private static func requireWalletScope(_ path: String) throws {
++        guard hd_is_allowed_wallet_path(path) else {
++            throw Hotd0gError.access("path outside Wallet Passes scope")
+         }
+-        return HelperActivationResult(tokens: tokens, paths: paths, errors: errors)
+     }
+ 
+     // MARK: - Connection
+ 
+     @discardableResult
+     static func connect() -> Bool {
+-        if !activeTokenPaths.isEmpty { return true }
+-        return dict(hd_connect())["ok"] as? Bool == true
++        dict(hd_connect())["ok"] as? Bool == true
+     }
+ 
+-    /// True when the binary carries the TrollStore no-sandbox entitlement, so
+-    /// every system path is reachable with a plain syscall and hotd0g's XPC
+-    /// grant dance is unnecessary. Probed once against a directory no sandboxed
+-    /// app can open and no hotd0g token ever covers, so token order can't fool it.
+     static let isUnsandboxed: Bool = {
+         let fd = open("/private/var/mobile", O_RDONLY | O_DIRECTORY)
+         if fd >= 0 { close(fd); return true }
+@@ -268,16 +86,17 @@ enum Hotd0g {
+     }()
+ 
+     static func grant(_ path: String) throws {
++        try requireWalletScope(path)
+         if isUnsandboxed { return }
+-        if hasTokenCoverage(for: path) { return }
+         try check(dict(hd_grant_path(path)))
+     }
+ 
+     // MARK: - File I/O
+ 
+-    /// Reads a whole file, or nil when it does not exist.
++    /// Reads a whole file within Wallet Passes scope, or nil when it does not exist.
+     static func readOptional(_ path: String) throws -> Data? {
+-        if hasTokenCoverage(for: path) {
++        try requireWalletScope(path)
++        if isUnsandboxed {
+             let fd = open(path, O_RDONLY)
+             if fd < 0 {
+                 if errno == ENOENT { return nil }
+@@ -305,80 +124,13 @@ enum Hotd0g {
+         return nil
+     }
+ 
+-    /// Writes in place. The file must already exist (open without O_CREAT).
+-    static func write(_ path: String, _ data: Data) throws {
+-        if hasTokenCoverage(for: path) {
+-            let fd = open(path, O_WRONLY | O_TRUNC)
+-            guard fd >= 0 else {
+-                throw Hotd0gError.io(String(cString: strerror(errno)) + " (open)")
+-            }
+-            defer { close(fd) }
+-            var ok = true
+-            data.withUnsafeBytes { raw in
+-                var remaining = raw.count
+-                var base = raw.baseAddress
+-                while remaining > 0 {
+-                    let n = Darwin.write(fd, base, remaining)
+-                    if n <= 0 { ok = false; break }
+-                    remaining -= n
+-                    base = base?.advanced(by: n)
+-                }
+-            }
+-            fsync(fd)
+-            if !ok { throw Hotd0gError.io(String(cString: strerror(errno)) + " (write)") }
+-            return
+-        }
+-        try check(dict(hd_write_file(path, data)))
+-    }
+-
+-    /// Writes, creating the file if needed: grant the parent directory, then
+-    /// open with O_CREAT. The consumed sandbox extension is process-wide, so the
+-    /// Darwin open here sees the same access the shim's own writes do.
+-    static func writeCreating(_ path: String, _ data: Data) throws {
+-        let dir = (path as NSString).deletingLastPathComponent
+-        try grant(dir)
+-        try openWriteCreate(path, data, regrantDir: dir)
+-    }
+-
+-    private static func openWriteCreate(_ path: String, _ data: Data, regrantDir dir: String) throws {
+-        var fd = open(path, O_CREAT | O_WRONLY | O_TRUNC, 0o644)
+-        if fd < 0, errno == EACCES || errno == EPERM {
+-            try grant(dir)
+-            fd = open(path, O_CREAT | O_WRONLY | O_TRUNC, 0o644)
+-        }
+-        guard fd >= 0 else {
+-            throw Hotd0gError.io(String(cString: strerror(errno)) + " (open)")
+-        }
+-        defer { close(fd) }
+-        var ok = true
+-        data.withUnsafeBytes { raw in
+-            var remaining = raw.count
+-            var base = raw.baseAddress
+-            while remaining > 0 {
+-                let n = Darwin.write(fd, base, remaining)
+-                if n <= 0 { ok = false; break }
+-                remaining -= n
+-                base = base?.advanced(by: n)
+-            }
+-        }
+-        fsync(fd)
+-        if !ok { throw Hotd0gError.io(String(cString: strerror(errno)) + " (write)") }
+-    }
+-
+-    /// Removes a file after granting its parent directory.
+-    static func remove(_ path: String) throws {
+-        let dir = (path as NSString).deletingLastPathComponent
+-        try grant(dir)
+-        if unlink(path) != 0, errno != ENOENT {
+-            throw Hotd0gError.io(String(cString: strerror(errno)) + " (unlink)")
+-        }
+-    }
+-
+-    /// Grants access to the nearest existing ancestor and creates `path` (including intermediate directories).
++    /// Grants access within Wallet Passes scope and creates `path` (including intermediate directories).
+     static func ensureDirectory(_ path: String) throws {
+         let norm = normalizePath(path)
++        try requireWalletScope(norm)
++
+         var probe = norm
+-        while probe.count > 1 {
++        while probe.count > 1 && hd_is_allowed_wallet_path(probe) {
+             var st = stat()
+             if stat(probe, &st) == 0 {
+                 try? grant(probe)
+@@ -386,10 +138,13 @@ enum Hotd0g {
+             }
+             let parent = (probe as NSString).deletingLastPathComponent
+             if parent == probe { break }
+-            try? grant(parent)
++            if hd_is_allowed_wallet_path(parent) {
++                try? grant(parent)
++            }
+             probe = parent
+         }
+-        try? grant("/private/var/mobile/Library")
++        try? grant(cardsRootFallback)
++        try? grant(passesRootFallback)
+ 
+         let comps = norm.split(separator: "/").map(String.init)
+         var current = ""
+@@ -397,9 +152,14 @@ enum Hotd0g {
+             current += "/" + comp
+             var st = stat()
+             if stat(current, &st) == 0 { continue }
++            guard hd_is_allowed_wallet_path(current) else {
++                throw Hotd0gError.access("refused mkdir outside Wallet Passes scope")
++            }
+             if mkdir(current, 0o755) != 0 && errno != EEXIST {
+                 let parent = (current as NSString).deletingLastPathComponent
+-                try? grant(parent)
++                if hd_is_allowed_wallet_path(parent) {
++                    try? grant(parent)
++                }
+                 if mkdir(current, 0o755) != 0 && errno != EEXIST {
+                     throw Hotd0gError.io("mkdir \((current as NSString).lastPathComponent): " + String(cString: strerror(errno)))
+                 }
+@@ -407,36 +167,17 @@ enum Hotd0g {
+         }
+     }
+ 
+-    static func fileExists(_ path: String) -> Bool {
+-        let norm = normalizePath(path)
+-        let dir = (norm as NSString).deletingLastPathComponent
+-        try? grant(dir)
+-        var st = stat()
+-        if stat(norm, &st) == 0 { return true }
+-        try? grant("/private/var/mobile/Library")
+-        return stat(norm, &st) == 0
+-    }
+-
+-    static func modificationDate(_ path: String) -> Date? {
+-        let norm = normalizePath(path)
+-        let dir = (norm as NSString).deletingLastPathComponent
+-        try? grant(dir)
+-        var st = stat()
+-        if stat(norm, &st) != 0 {
+-            try? grant("/private/var/mobile/Library")
+-            guard stat(norm, &st) == 0 else { return nil }
+-        }
+-        let sec = TimeInterval(st.st_mtimespec.tv_sec) + TimeInterval(st.st_mtimespec.tv_nsec) / 1_000_000_000
+-        return Date(timeIntervalSince1970: sec)
+-    }
+-
+     static func listDirectory(_ path: String) -> [String] {
+         let norm = normalizePath(path)
++        guard hd_is_allowed_wallet_path(norm) else { return [] }
+         try? grant(norm)
+         var dp = opendir(norm)
+         if dp == nil {
+-            try? grant((norm as NSString).deletingLastPathComponent)
+-            try? grant("/private/var/mobile/Library")
++            let parent = (norm as NSString).deletingLastPathComponent
++            if hd_is_allowed_wallet_path(parent) {
++                try? grant(parent)
++            }
++            try? grant(cardsRootFallback)
+             dp = opendir(norm)
+         }
+         guard let dirp = dp else { return [] }
+@@ -457,9 +198,14 @@ enum Hotd0g {
+ 
+     static func removeDirectoryRecursive(_ path: String) {
+         let norm = normalizePath(path)
++        guard hd_is_allowed_wallet_path(norm),
++              norm != passesRootFallback,
++              norm != cardsRootFallback else { return }
+         let dir = (norm as NSString).deletingLastPathComponent
+-        try? grant(dir)
+-        try? grant("/private/var/mobile/Library")
++        if hd_is_allowed_wallet_path(dir) {
++            try? grant(dir)
++        }
++        try? grant(cardsRootFallback)
+         var st = stat()
+         guard lstat(norm, &st) == 0 else { return }
+         if (st.st_mode & S_IFMT) == S_IFDIR {
+@@ -472,27 +218,12 @@ enum Hotd0g {
+         }
+     }
+ 
+-    // MARK: - Immutable flag
+-
+-    static func isLocked(_ path: String) -> Bool? {
+-        let result = dict(hd_file_flags(path))
+-        guard result["ok"] as? Bool == true else { return nil }
+-        return (result["locked"] as? NSNumber)?.boolValue
+-    }
+-
+-    static func setLocked(_ path: String, _ locked: Bool) throws {
+-        try check(dict(hd_set_file_locked(path, locked)))
+-    }
+-
+     // MARK: - Diagnostics / logging
+ 
+     static func signingSummary() -> String {
+         dict(hd_signing_info())["summary"] as? String ?? "unknown"
+     }
+ 
+-    /// True when the signature's application-identifier belongs to another app.
+-    /// siriactionsd refuses such clients with 4097 on the first message, which
+-    /// looks like a permission bug but is really a signing-profile mismatch.
+     static func bundleMismatch() -> Bool {
+         (dict(hd_signing_info())["bundleMismatch"] as? NSNumber)?.boolValue ?? false
+     }
+diff --git a/Sources/Core/Skins.swift b/Sources/Core/Skins.swift
+index 44437a6..1aad411 100644
+--- a/Sources/Core/Skins.swift
++++ b/Sources/Core/Skins.swift
+@@ -110,47 +110,4 @@ enum Skins {
+         let target = CGSize(width: floor(size.width * scale), height: floor(size.height * scale))
+         return png(from: image, size: target)
+     }
+-
+-    /// 自检用的测试图：渐变 + 斜纹 + 文字，方便一眼看出钱包里换没换。
+-    static func testImage(label: String = "CARD FACE TEST") -> UIImage {
+-        let size = cardSize
+-        let format = UIGraphicsImageRendererFormat()
+-        format.scale = 1
+-        format.opaque = true
+-        return UIGraphicsImageRenderer(size: size, format: format).image { context in
+-            let cg = context.cgContext
+-            let colors = [
+-                UIColor(red: 0.05, green: 0.09, blue: 0.12, alpha: 1).cgColor,
+-                UIColor(red: 0.10, green: 0.55, blue: 0.50, alpha: 1).cgColor,
+-                UIColor(red: 0.18, green: 0.83, blue: 0.66, alpha: 1).cgColor,
+-            ] as CFArray
+-            if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(),
+-                                         colors: colors, locations: [0, 0.55, 1]) {
+-                cg.drawLinearGradient(gradient, start: .zero,
+-                                      end: CGPoint(x: size.width, y: size.height), options: [])
+-            }
+-            cg.saveGState()
+-            cg.setFillColor(UIColor.white.withAlphaComponent(0.08).cgColor)
+-            cg.rotate(by: -.pi / 7)
+-            for i in -8..<20 {
+-                cg.fill(CGRect(x: CGFloat(i) * 150, y: -400, width: 54, height: 2000))
+-            }
+-            cg.restoreGState()
+-
+-            let title = "CARD FACE" as NSString
+-            let sub = label as NSString
+-            let titleAttrs: [NSAttributedString.Key: Any] = [
+-                .font: UIFont.systemFont(ofSize: 132, weight: .heavy),
+-                .foregroundColor: UIColor.white,
+-                .kern: 6,
+-            ]
+-            let subAttrs: [NSAttributedString.Key: Any] = [
+-                .font: UIFont.monospacedSystemFont(ofSize: 38, weight: .medium),
+-                .foregroundColor: UIColor.white.withAlphaComponent(0.8),
+-                .kern: 4,
+-            ]
+-            title.draw(at: CGPoint(x: 96, y: size.height - 300), withAttributes: titleAttrs)
+-            sub.draw(at: CGPoint(x: 100, y: size.height - 130), withAttributes: subAttrs)
+-        }
+-    }
+ }
+diff --git a/Sources/Resources/en.lproj/Localizable.strings b/Sources/Resources/en.lproj/Localizable.strings
+index eff7e1b..d62dce0 100644
+--- a/Sources/Resources/en.lproj/Localizable.strings
++++ b/Sources/Resources/en.lproj/Localizable.strings
+@@ -497,3 +497,17 @@
+ "Removes Safari’s 500-tab limit." = "Removes Safari’s 500-tab limit.";
+ "Safari automatic dark mode for web pages" = "Safari automatic dark mode for web pages";
+ "Enables Safari’s built-in automatic dark appearance for light websites (iOS 27+)." = "Enables Safari’s built-in automatic dark appearance for light websites (iOS 27+).";
++
++"Scan Wallet" = "Scan Wallet";
++"Loading Backups…" = "Loading Backups…";
++"Wallet Backups Not Loaded" = "Wallet Backups Not Loaded";
++"Tap below to read existing in-place Wallet card backups." = "Tap below to read existing in-place Wallet card backups.";
++"Load Wallet Backups" = "Load Wallet Backups";
++"Tap Scan Wallet to list your passes and pick a single card to customize. Nothing is modified until you write a new card face." = "Tap Scan Wallet to list your passes and pick a single card to customize. Nothing is modified until you write a new card face.";
++"Wallet Card Face (Hardened)" = "Wallet Card Face (Hardened)";
++"Original Backup & Rollback" = "Original Backup & Rollback";
++"Automatically backs up original artwork before writing, preserves the earliest original backup, and rolls back if writing fails." = "Automatically backs up original artwork before writing, preserves the earliest original backup, and rolls back if writing fails.";
++"Wallet-only hardened build. No automatic scan on launch, no external network calls, and no transferable sandbox token export." = "Wallet-only hardened build. No automatic scan on launch, no external network calls, and no transferable sandbox token export.";
++"For learning and research. Rewriting system files is unofficial and may make Wallet behave unexpectedly. Originals are backed up first, but use at your own risk." = "For learning and research. Rewriting system files is unofficial and may make Wallet behave unexpectedly. Originals are backed up first, but use at your own risk.";
++"Back up your device before making changes. Modifying system files carries a risk of unexpected Wallet behavior or data loss." = "Back up your device before making changes. Modifying system files carries a risk of unexpected Wallet behavior or data loss.";
++"These are unofficial changes to system files. Use only on a device you own, and you assume all risk." = "These are unofficial changes to system files. Use only on a device you own, and you assume all risk.";
+diff --git a/Sources/Resources/zh-Hans.lproj/Localizable.strings b/Sources/Resources/zh-Hans.lproj/Localizable.strings
+index 5b2dfb8..56c789c 100644
+--- a/Sources/Resources/zh-Hans.lproj/Localizable.strings
++++ b/Sources/Resources/zh-Hans.lproj/Localizable.strings
+@@ -499,3 +499,17 @@
+ "Enables Safari’s built-in automatic dark appearance for light websites (iOS 27+)." = "开启 Safari 内置的原生网页自动暗黑适配（白底网页自动转深色，iOS 27+）。";
+ 
+ "Signing / Bundle ID mismatch: the system helper rejected the XPC connection. Set the app's Bundle ID to match your certificate's App ID when signing, or install via SideStore / AltStore / LiveContainer / a wildcard certificate." = "签名证书与 Bundle ID 不匹配，系统服务拒绝了 XPC 连接。签名时请将 Bundle ID 修改为与证书一致的 App ID，或使用 SideStore / AltStore / LiveContainer / 通配符证书重新签名。";
++
++"Scan Wallet" = "扫描钱包";
++"Loading Backups…" = "正在读取备份…";
++"Wallet Backups Not Loaded" = "尚未读取钱包备份";
++"Tap below to read existing in-place Wallet card backups." = "点击下方按钮读取当前已有的钱包卡面就地备份。";
++"Load Wallet Backups" = "读取钱包备份";
++"Tap Scan Wallet to list your passes and pick a single card to customize. Nothing is modified until you write a new card face." = "点击「扫描钱包」列出钱包卡片，再选择单张卡片更换卡面。在你确认写入前，不会修改任何文件。";
++"Wallet Card Face (Hardened)" = "钱包卡面（精简加固版）";
++"Original Backup & Rollback" = "原图保留与失败回滚";
++"Automatically backs up original artwork before writing, preserves the earliest original backup, and rolls back if writing fails." = "写入前自动备份原始卡面，保留最早的原图备份，写入或校验失败时自动回滚。";
++"Wallet-only hardened build. No automatic scan on launch, no external network calls, and no transferable sandbox token export." = "仅保留钱包卡面的精简加固版：启动不自动扫描、无外部网络请求、不含可跨应用传递的沙盒 Token 导出。";
++"For learning and research. Rewriting system files is unofficial and may make Wallet behave unexpectedly. Originals are backed up first, but use at your own risk." = "仅供学习研究。改写系统文件属于非官方行为，可能导致钱包显示或行为异常。原始卡面会先备份，但仍请自担风险。";
++"Back up your device before making changes. Modifying system files carries a risk of unexpected Wallet behavior or data loss." = "修改前请先备份设备。改写系统文件存在钱包异常或数据丢失风险。";
++"These are unofficial changes to system files. Use only on a device you own, and you assume all risk." = "这些是对系统文件的非官方修改，仅限本人设备使用，风险自担。";
+diff --git a/Sources/Resources/zh-Hant.lproj/Localizable.strings b/Sources/Resources/zh-Hant.lproj/Localizable.strings
+index 8187051..846aa9d 100644
+--- a/Sources/Resources/zh-Hant.lproj/Localizable.strings
++++ b/Sources/Resources/zh-Hant.lproj/Localizable.strings
+@@ -499,3 +499,17 @@
+ "Enables Safari’s built-in automatic dark appearance for light websites (iOS 27+)." = "開啟 Safari 內建的原生網頁自動深色轉換（白底網頁自動轉深色，iOS 27+）。";
+ 
+ "Signing / Bundle ID mismatch: the system helper rejected the XPC connection. Set the app's Bundle ID to match your certificate's App ID when signing, or install via SideStore / AltStore / LiveContainer / a wildcard certificate." = "簽名憑證與 Bundle ID 不符，系統服務拒絕了 XPC 連線。簽名時請將 Bundle ID 修改為與憑證一致的 App ID，或使用 SideStore / AltStore / LiveContainer / 萬用字元憑證重新簽名。";
++
++"Scan Wallet" = "掃描錢包";
++"Loading Backups…" = "正在讀取備份…";
++"Wallet Backups Not Loaded" = "尚未讀取錢包備份";
++"Tap below to read existing in-place Wallet card backups." = "點擊下方按鈕讀取目前既有的錢包卡面就地備份。";
++"Load Wallet Backups" = "讀取錢包備份";
++"Tap Scan Wallet to list your passes and pick a single card to customize. Nothing is modified until you write a new card face." = "點擊「掃描錢包」列出錢包卡片，再選擇單張卡片更換卡面。在您確認寫入前，不會修改任何檔案。";
++"Wallet Card Face (Hardened)" = "錢包卡面（精簡加固版）";
++"Original Backup & Rollback" = "原圖保留與失敗回滾";
++"Automatically backs up original artwork before writing, preserves the earliest original backup, and rolls back if writing fails." = "寫入前自動備份原始卡面，保留最早的原圖備份，寫入或校驗失敗時自動回滾。";
++"Wallet-only hardened build. No automatic scan on launch, no external network calls, and no transferable sandbox token export." = "僅保留錢包卡面的精簡加固版：啟動不自動掃描、無外部網路請求、不含可跨應用傳遞的沙盒 Token 匯出。";
++"For learning and research. Rewriting system files is unofficial and may make Wallet behave unexpectedly. Originals are backed up first, but use at your own risk." = "僅供學習研究。改寫系統檔案屬於非官方行為，可能導致錢包顯示或行為異常。原始卡面會先備份，但仍請自擔風險。";
++"Back up your device before making changes. Modifying system files carries a risk of unexpected Wallet behavior or data loss." = "修改前請先備份裝置。改寫系統檔案存在錢包異常或資料遺失風險。";
++"These are unofficial changes to system files. Use only on a device you own, and you assume all risk." = "這些是對系統檔案的非官方修改，僅限本人裝置使用，風險自擔。";

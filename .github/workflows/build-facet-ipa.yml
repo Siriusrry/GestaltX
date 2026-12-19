@@ -1,0 +1,250 @@
+name: Build hardened Facet IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - facet
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: hardened-facet-ipa
+  cancel-in-progress: false
+
+env:
+  UPSTREAM_REPO: huami1314/Facet
+  UPSTREAM_COMMIT: 23469ab727bcbc90cb26ef9a5544cfecbcab447f
+  UPSTREAM_TREE: adaa76e4dabd4b3ede6457771c3298d7effe96cd
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 25
+    steps:
+      - name: Check out hardening workflow and patch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: build-repo
+          persist-credentials: false
+
+      - name: Check out audited upstream Facet v0.2.5
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: huami1314/Facet
+          ref: ${{ env.UPSTREAM_COMMIT }}
+          path: upstream-facet
+          persist-credentials: false
+
+      - name: Verify upstream source, apply hardening patch, and inspect toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd upstream-facet
+          test "$(git rev-parse HEAD)" = "$UPSTREAM_COMMIT"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$UPSTREAM_TREE"
+          test -z "$(git status --porcelain)"
+          git apply --check ../build-repo/patches/facet-v0.2.5-wallet-hardening.patch
+          git apply ../build-repo/patches/facet-v0.2.5-wallet-hardening.patch
+          plutil -lint Info.plist \
+            Facet.xcodeproj/project.pbxproj \
+            Sources/Resources/en.lproj/Localizable.strings \
+            Sources/Resources/zh-Hans.lproj/Localizable.strings \
+            Sources/Resources/zh-Hant.lproj/Localizable.strings
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Run compiled Wallet hardening and scope unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            xcrun --sdk macosx swiftc -parse-as-library \
+              upstream-facet/Sources/Core/WalletCard.swift \
+              upstream-facet/Sources/Core/StoredFile.swift \
+              upstream-facet/Sources/Core/CardBackupEngine.swift \
+              build-repo/tests/WalletHardeningTests.swift \
+              -o "$RUNNER_TEMP/WalletHardeningTests"
+            "$RUNNER_TEMP/WalletHardeningTests"
+
+            xcrun --sdk macosx clang -fobjc-arc \
+              -Wall -Wextra -Wno-unused-parameter -Wno-deprecated-declarations \
+              -I upstream-facet/Sources/Access \
+              -framework Foundation -framework CoreFoundation \
+              upstream-facet/Sources/Access/Hotd0gShim.m \
+              build-repo/tests/Hotd0gScopeTests.m \
+              -o "$RUNNER_TEMP/Hotd0gScopeTests"
+            "$RUNNER_TEMP/Hotd0gScopeTests"
+          } 2>&1 | tee "$RUNNER_TEMP/tests.log"
+
+      - name: Build unsigned hardened Facet application
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd upstream-facet
+          xcodebuild \
+            -project Facet.xcodeproj \
+            -scheme Facet \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -disableAutomaticPackageResolution \
+            -skipPackageUpdates \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      - name: Audit compiled binary, package unsigned IPA, and record metadata
+        shell: bash
+        env:
+          ARTIFACT_DIR: ${{ runner.temp }}/artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ipa-staging/Payload" "$ARTIFACT_DIR"
+          APP_PATH="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/Facet.app"
+          ditto "$APP_PATH" "$RUNNER_TEMP/ipa-staging/Payload/Facet.app"
+          IPA_PATH="$ARTIFACT_DIR/Facet-0.2.5-23469ab-wallet-hardened-unsigned.ipa"
+          ditto -c -k --keepParent "$RUNNER_TEMP/ipa-staging/Payload" "$IPA_PATH"
+
+          otool -L "$RUNNER_TEMP/ipa-staging/Payload/Facet.app/Facet" > "$ARTIFACT_DIR/linked-libraries.txt"
+          shasum -a 256 build-repo/patches/facet-v0.2.5-wallet-hardening.patch > "$ARTIFACT_DIR/patch.sha256"
+
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, plistlib, re, subprocess, zipfile
+
+          out = pathlib.Path(os.environ["ARTIFACT_DIR"])
+          app = pathlib.Path(os.environ["RUNNER_TEMP"]) / "ipa-staging" / "Payload" / "Facet.app"
+          binary = app / "Facet"
+          ipa = out / "Facet-0.2.5-23469ab-wallet-hardened-unsigned.ipa"
+
+          def cmd(*args, cwd=None):
+              return subprocess.check_output(args, cwd=cwd, text=True).strip()
+
+          # 1. Verify unsigned arm64 Mach-O and absence of PlugIns/FacetWidgets.appex
+          assert binary.is_file(), "Facet executable missing"
+          assert not (app / "PlugIns").exists(), "PlugIns must not exist in Wallet-only build"
+          lipo_out = cmd("lipo", "-archs", str(binary))
+          assert lipo_out == "arm64", f"unexpected archs: {lipo_out}"
+          cs = subprocess.run(["codesign", "-d", str(app)], capture_output=True, text=True)
+          assert cs.returncode != 0, "IPA app bundle should be unsigned"
+
+          # 2. Verify Info.plist security properties
+          info = plistlib.loads((app / "Info.plist").read_bytes())
+          assert info["CFBundleShortVersionString"] == "0.2.5"
+          assert info["CFBundleVersion"] == "1"
+          assert info["CFBundleIdentifier"] == "com.huami.facet"
+          assert "NSAppTransportSecurity" not in info, "ATS relaxation must be removed"
+          assert info.get("UIFileSharingEnabled") is False, "UIFileSharingEnabled must be false"
+
+          # 3. Verify linked libraries exclude WebKit, WidgetKit, AppIntents, SQLite, third-party dylibs
+          libs_raw = (out / "linked-libraries.txt").read_text()
+          libs = [line.strip().split(" (")[0] for line in libs_raw.splitlines()[1:] if line.strip()]
+          forbidden_libs = ("WebKit", "WidgetKit", "AppIntents", "libsqlite3")
+          for lib in libs:
+              assert lib.startswith("/System/Library/") or lib.startswith("/usr/lib/"), f"non-system lib: {lib}"
+              for bad in forbidden_libs:
+                  assert bad not in lib, f"forbidden framework linked: {lib}"
+
+          # 4. Verify undefined symbols exclude sandbox_extension_issue_file and chflags
+          nm_out = cmd("nm", "-u", str(binary))
+          for sym in ("sandbox_extension_issue_file", "_chflags"):
+              assert re.search(rf"\b{re.escape(sym)}\b", nm_out) is None, f"forbidden symbol present: {sym}"
+
+          # 5. Verify compiled binary strings exclude removed high-risk features
+          raw_bin = binary.read_bytes()
+          forbidden_bytes = [
+              b"CARDFACE_SELFTEST",
+              b"FACET_SELFTEST",
+              b"FACET_RESPRING",
+              b"PhotosFileProvider",
+              b"Facet.sandboxTokens.v1",
+              b"Facet.helperToken.v1",
+              b"SandboxTokenView",
+          ]
+          for needle in forbidden_bytes:
+              assert needle not in raw_bin, f"forbidden string present in binary: {needle!r}"
+
+          # 6. Verify IPA zip entries
+          with zipfile.ZipFile(ipa) as zf:
+              names = zf.namelist()
+              assert "Payload/Facet.app/Facet" in names
+              assert "Payload/Facet.app/Info.plist" in names
+              assert not any("PlugIns/" in n or ".appex" in n for n in names)
+
+          # 7. Record file hashes of patched tree
+          upstream_dir = pathlib.Path("upstream-facet")
+          tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=upstream_dir).split(b"\0")
+          untracked = subprocess.check_output(["git", "ls-files", "--others", "--exclude-standard", "-z"], cwd=upstream_dir).split(b"\0")
+          all_rel = sorted({os.fsdecode(p) for p in tracked + untracked if p})
+          records = [hashlib.sha256((upstream_dir / r).read_bytes()).hexdigest() + "  " + r for r in all_rel]
+          (out / "source-files.sha256").write_text("\n".join(records) + "\n")
+
+          binary_audit = {
+              "arch": lipo_out,
+              "unsigned": True,
+              "plugins_removed": True,
+              "ats_removed": True,
+              "file_sharing_disabled": True,
+              "linked_libraries_count": len(libs),
+              "forbidden_frameworks_absent": list(forbidden_libs),
+              "forbidden_symbols_absent": ["sandbox_extension_issue_file", "_chflags"],
+              "forbidden_strings_absent": [b.decode() for b in forbidden_bytes],
+          }
+          (out / "binary-audit.json").write_text(json.dumps(binary_audit, indent=2) + "\n")
+
+          patch_bytes = pathlib.Path("build-repo/patches/facet-v0.2.5-wallet-hardening.patch").read_bytes()
+          metadata = {
+              "app": "Facet (Wallet-Hardened)",
+              "upstream_repository": "https://github.com/huami1314/Facet",
+              "upstream_version": "0.2.5",
+              "upstream_commit": os.environ["UPSTREAM_COMMIT"],
+              "upstream_tree": os.environ["UPSTREAM_TREE"],
+              "patch_path": "patches/facet-v0.2.5-wallet-hardening.patch",
+              "patch_sha256": hashlib.sha256(patch_bytes).hexdigest(),
+              "workflow_repository": os.environ["GITHUB_REPOSITORY"],
+              "workflow_commit": os.environ["GITHUB_SHA"],
+              "workflow_ref": os.environ["GITHUB_WORKFLOW_REF"],
+              "run_url": os.environ["GITHUB_SERVER_URL"] + "/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["GITHUB_RUN_ID"],
+              "xcode": cmd("xcodebuild", "-version"),
+              "iphoneos_sdk": cmd("xcrun", "--sdk", "iphoneos", "--show-sdk-version"),
+              "configuration": "Release",
+              "signature": "unsigned; requires local Personal Team re-signing before installation",
+              "embedded_extensions": [],
+              "ipa_sha256": hashlib.sha256(ipa.read_bytes()).hexdigest(),
+          }
+          (out / "build-info.json").write_text(json.dumps(metadata, indent=2) + "\n")
+          print("BINARY_AUDIT_AND_METADATA_OK")
+          PY
+
+          cp "$RUNNER_TEMP/build.log" "$ARTIFACT_DIR/build.log"
+          cp "$RUNNER_TEMP/tests.log" "$ARTIFACT_DIR/tests.log"
+          cd "$ARTIFACT_DIR"
+          shasum -a 256 *.ipa build-info.json binary-audit.json patch.sha256 source-files.sha256 build.log tests.log linked-libraries.txt > SHA256SUMS
+
+      - name: Attest IPA build provenance
+        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
+        with:
+          subject-path: ${{ runner.temp }}/artifacts/*.ipa
+
+      - name: Upload unsigned IPA and build records
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: Facet-0.2.5-23469ab-wallet-hardened-unsigned
+          path: ${{ runner.temp }}/artifacts/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload logs on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: failed-facet-build-log
+          path: |
+            ${{ runner.temp }}/build.log
+            ${{ runner.temp }}/tests.log
+          if-no-files-found: ignore
+          retention-days: 3
