@@ -247,7 +247,7 @@ index 9710627..4801928 100644
  
  #endif /* Hotd0gShim_h */
 diff --git a/Sources/Access/Hotd0gShim.m b/Sources/Access/Hotd0gShim.m
-index 41ac98d..ee2f977 100644
+index 41ac98d..d1864a2 100644
 --- a/Sources/Access/Hotd0gShim.m
 +++ b/Sources/Access/Hotd0gShim.m
 @@ -46,7 +46,6 @@
@@ -347,6 +347,15 @@ index 41ac98d..ee2f977 100644
          bundleMismatch ? @"NO" : @"yes",
          profile.length ? @"yes" : @"no", profileHasSiri ? @"yes" : @"no"];
      return info;
+@@ -324,7 +357,7 @@ static void LoadFrameworks(void) {
+         atomic_store(&gInvalidated, true);
+         L(@"!! XPC connection invalidated");
+     }];
+-    [gConn resume];
++    [(NSXPCConnection *)gConn resume];
+ 
+     SetLastXPCError(nil);
+     gProxy = [gConn remoteObjectProxyWithErrorHandler:^(NSError *error) {
 @@ -775,7 +808,7 @@ static BOOL FPCarrier(NSData **outBookmark, NSString **outBlob, NSString **outDo
      }
      NSString *resolved = NormalizedPrivatePath(url);
